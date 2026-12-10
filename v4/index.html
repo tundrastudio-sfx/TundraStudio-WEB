@@ -64,20 +64,15 @@
     .snd svg { width: 15px; height: 15px; }
     @media (max-width: 860px) { .nav-links a.l, .snd { display: none; } .hero-foot > span:first-child { max-width: 60%; } .brand span { font-size: 13px; letter-spacing: .16em; } .nav-cta { padding: 0 14px; height: 34px; } }
 
-    /* ---------- Hero: one lane per importance tier, drifting in opposite directions ---------- */
+    /* ---------- Hero: brand carousel, rows drifting in opposite directions ---------- */
     .hero { position: relative; }
     .stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h); }
-    .lanes { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-    .lane { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--line); padding: clamp(6px, .9vw, 14px) 0; }
+    .lanes { display: flex; flex-direction: column; gap: clamp(4px, .6vw, 10px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .lane { overflow: hidden; white-space: nowrap; }
     .lane-row { display: flex; align-items: center; width: max-content; will-change: transform; }
-    .lane .item { flex: none; display: flex; align-items: center; font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -.035em; line-height: .92; text-transform: uppercase; color: var(--fog); }
-    .lane .item::after { content: ""; flex: none; width: .14em; height: .14em; margin: 0 .55em; background: var(--ice); opacity: .55; transform: rotate(45deg); }
-    .lane .item img { width: auto; filter: brightness(0) invert(1); }
-    .lane.t1 .item { font-size: clamp(52px, 11vw, 190px); }
-    .lane.t2 .item { font-size: clamp(40px, 7.6vw, 130px); color: #c3ced6; }
-    .lane.t3 .item { font-size: clamp(30px, 5.2vw, 90px); color: var(--ice-dim); font-weight: 500; }
-    .lane.t1 .item img { height: .8em; } .lane.t2 .item img { height: .8em; } .lane.t3 .item img { height: .8em; }
-    @media (max-width: 700px) { .lane.t1 .item { font-size: 17vw; } .lane.t2 .item { font-size: 12.5vw; } .lane.t3 .item { font-size: 9vw; } }
+    .lane .item { flex: none; display: flex; align-items: center; padding-right: clamp(40px, 6vw, 110px); font: 600 clamp(52px, 9.4vw, 170px)/1 'Manrope', sans-serif; letter-spacing: -.04em; text-transform: uppercase; color: var(--fog); }
+    .lane .item img { height: .78em; width: auto; filter: brightness(0) invert(1); }
+    @media (max-width: 700px) { .lane .item { font-size: 15vw; } }
     .hero-top { position: absolute; top: calc(var(--nav-h) + 26px); left: 0; right: 0; z-index: 3; padding: 0 var(--gutter); display: flex; justify-content: space-between; gap: 20px; font: 500 11px/1.6 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hero-foot { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 3; display: flex; justify-content: space-between; align-items: end; padding: 0 var(--gutter); font: 500 11px/1.5 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
@@ -435,16 +430,18 @@
 
   /* ================= Render ================= */
   const lanesEl = document.getElementById('lanes');
-  /* One lane per importance tier: the biggest names get the biggest lane. */
-  const itemHTML = (c) => '<span class="item">' + (c.logo ? '<img src="../assets/clients/' + esc(c.logo) + '" alt="">' : esc(c.n)) + '</span>';
-  [1, 2, 3].forEach((t, i) => {
+  const LANES = 4;
+  /* Deal names by importance into the rows, so every row opens with a key client. */
+  const itemHTML = (c) => '<span class="item">' + (c.logo ? '<img src="../assets/clients/' + esc(c.logo) + '" alt="' + esc(c.n) + '">' : esc(c.n)) + '</span>';
+  const ranked = [...CLIENTS].sort((a, b) => a.tier - b.tier);
+  for (let i = 0; i < LANES; i++) {
     const lane = document.createElement('div');
-    lane.className = 'lane t' + t;
+    lane.className = 'lane';
     lane.innerHTML = '<div class="lane-row"></div>';
-    lane._list = CLIENTS.filter((c) => c.tier === t);
-    lane._dir = i % 2 ? 1 : -1; lane._speed = [0.03, 0.024, 0.02][i]; lane._x = 0;
+    lane._list = ranked.filter((c, k) => k % LANES === i);
+    lane._dir = i % 2 ? 1 : -1; lane._speed = 0.028; lane._x = i * 137;
     lanesEl.appendChild(lane);
-  });
+  }
   document.getElementById('clientsText').textContent = 'Clients: ' + CLIENTS.map((c) => c.n).join(', ');
 
   const track = document.getElementById('track'), bars = document.getElementById('bars');

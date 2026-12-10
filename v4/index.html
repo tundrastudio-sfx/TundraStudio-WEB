@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0A0B0C" />
+  <title>Tundra Studio — Sound Design · Score · Audio Post</title>
+  <meta name="description" content="Tundra Studio — sound design, foley, original music and mix for advertising and film. Buenos Aires, Argentina." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tundra Studio" />
+  <meta property="og:title" content="Tundra Studio — Sound for Advertising &amp; Film" />
+  <meta property="og:description" content="Sound design, foley, original music, dialogue edit and mix for advertising and film. Buenos Aires, Argentina." />
+  <meta property="og:image" content="https://tundrastudio-sfx.github.io/tundra/assets/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../assets/tundra-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@1&family=Oswald:wght@500&family=Cinzel:wght@400;500&family=Manrope:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0B0C;
+      --bg-2: #111315;
+      --ice: #B0C4D4;
+      --ice-dim: #7d8f9d;
+      --fog: #e8edf1;
+      --line: rgba(176,196,212,.14);
+      --line-strong: rgba(176,196,212,.32);
+      --gutter: clamp(20px, 4vw, 56px);
+      --nav-h: 68px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--bg); scroll-padding-top: calc(var(--nav-h) + 12px); }
+    body { margin: 0; background: var(--bg); color: var(--fog); font: 300 15px/1.65 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body.dialog-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 1px solid var(--ice); outline-offset: 3px; }
+    .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+    .kicker { font: 500 11px/1 'Manrope', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ice-dim); margin: 0 0 18px; }
+    h2 { font: 300 clamp(30px, 4.4vw, 60px)/1.05 'Inter', sans-serif; letter-spacing: -.02em; margin: 0; }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 999; background: var(--ice); color: var(--bg); padding: 8px 12px; }
+
+    /* ---------- Fixed nav ---------- */
+    .nav { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h); display: flex; align-items: center; background: rgba(10,11,12,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 26px; width: auto; }
+    .brand span { font: 400 16px/1 'Cinzel', Georgia, serif; letter-spacing: .22em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font: 500 12px/1 'Manrope', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links a.l { color: var(--ice-dim); transition: color .25s; } .nav-links a.l:hover, .nav-links a.l.on { color: var(--fog); }
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--ice); color: var(--bg) !important; font-weight: 600; transition: background .25s, transform .25s; }
+    .nav-cta:hover { background: var(--fog); transform: translateY(-1px); }
+    .nav-cta .dot { width: 7px; height: 7px; border-radius: 50%; background: #2f9e6b; box-shadow: 0 0 0 0 rgba(47,158,107,.6); animation: pulse 2.4s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(47,158,107,0); } 100% { box-shadow: 0 0 0 0 rgba(47,158,107,0); } }
+    .lang { display: flex; gap: 2px; }
+    .lang button { font: 500 11px/1 'Manrope'; letter-spacing: .12em; padding: 6px 6px; color: var(--ice-dim); }
+    .lang button.active { color: var(--fog); }
+    .snd { width: 30px; height: 30px; display: grid; place-items: center; color: var(--ice-dim); border: 1px solid var(--line); border-radius: 50%; }
+    .snd[aria-pressed="true"] { color: var(--fog); border-color: var(--line-strong); }
+    .snd svg { width: 15px; height: 15px; }
+    @media (max-width: 860px) { .nav-links a.l, .snd { display: none; } .hero-foot > span:first-child { max-width: 60%; } .brand span { font-size: 13px; letter-spacing: .16em; } .nav-cta { padding: 0 14px; height: 34px; } }
+
+    /* ---------- Hero: giant client drum, turned by scroll ---------- */
+    .hero { position: relative; height: 260vh; }
+    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+    .scene { position: absolute; inset: 0; }
+    .drum { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
+    .drum .item { position: absolute; left: 0; top: 0; width: max-content; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: opacity, transform; }
+    .drum .in { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; color: var(--fog); line-height: .9; text-transform: uppercase; }
+    .drum img.in { width: auto; max-width: none; filter: brightness(0) invert(1); }
+    .drum .t1 .in { font-size: clamp(64px, 14vw, 240px); }
+    .drum .t2 .in { font-size: clamp(46px, 9.5vw, 160px); }
+    .drum .t3 .in { font-size: clamp(34px, 6.5vw, 110px); }
+    .drum .t1 img.in { height: clamp(70px, 15vw, 250px); }
+    .drum .t2 img.in { height: clamp(52px, 10vw, 170px); }
+    .drum .t3 img.in { height: clamp(38px, 7vw, 120px); }
+    .f-grot .in { font-family: 'Archivo Black', 'Manrope', sans-serif; letter-spacing: -.02em; }
+    .f-wide .in { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -.03em; }
+    .f-light .in { font-family: 'Manrope', sans-serif; font-weight: 300; letter-spacing: .08em; }
+    .f-serif .in { font-family: 'Cinzel', serif; font-weight: 500; letter-spacing: .04em; }
+    .f-italic .in { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; letter-spacing: -.01em; }
+    .f-cond .in { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .01em; }
+    .hero-top { position: absolute; top: calc(var(--nav-h) + 26px); left: 0; right: 0; z-index: 3; padding: 0 var(--gutter); display: flex; justify-content: space-between; gap: 20px; font: 500 11px/1.6 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hero-foot { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 3; display: flex; justify-content: space-between; align-items: end; padding: 0 var(--gutter); font: 500 11px/1.5 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
+    .scroll-cue { display: flex; align-items: center; gap: 12px; }
+    .scroll-cue i { width: 1px; height: 38px; background: linear-gradient(var(--ice), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
+    @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+    /* ---------- Client strip (moves with scroll) ---------- */
+    .strip { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; }
+    .strip-row { display: flex; gap: 56px; width: max-content; will-change: transform; font: 500 13px/1 'Manrope'; letter-spacing: .24em; text-transform: uppercase; color: var(--ice-dim); }
+    .strip-row span::after { content: "✕"; margin-left: 56px; font-size: 8px; opacity: .45; vertical-align: middle; }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: clamp(80px, 11vw, 150px) 0; }
+    .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(30px, 4vw, 56px); flex-wrap: wrap; }
+    .head p.sub { margin: 14px 0 0; color: var(--ice-dim); max-width: 46ch; }
+
+    /* ---------- Featured runway ---------- */
+    .runway { position: relative; }
+    .track { display: flex; gap: clamp(14px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0 calc((100vw - min(76vw, 1080px)) / 2); scrollbar-width: none; overscroll-behavior-x: contain; }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 min(76vw, 1080px); scroll-snap-align: center; text-align: left; position: relative; transition: opacity .6s var(--ease), transform .6s var(--ease); opacity: .35; transform: scale(.94); }
+    .slide.active { opacity: 1; transform: none; }
+    .slide .media { aspect-ratio: 16/9; overflow: hidden; background: var(--bg-2); border-radius: 2px; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .slide:hover img { transform: scale(1.03); }
+    .slide .play { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(10,11,12,.55); backdrop-filter: blur(6px); border: 1px solid var(--line-strong); font-size: 13px; }
+    .slide .cap { display: flex; justify-content: space-between; gap: 18px; padding-top: 18px; align-items: baseline; flex-wrap: wrap; }
+    .slide .t { font: 400 clamp(17px, 1.7vw, 22px)/1.2 'Inter'; }
+    .slide .s { font: 500 11px/1.5 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
+    .runway-ui { display: flex; align-items: center; gap: 22px; margin-top: 34px; flex-wrap: wrap; }
+    .count { font: 500 12px/1 'Manrope'; letter-spacing: .18em; color: var(--fog); min-width: 70px; }
+    .count em { font-style: normal; color: var(--ice-dim); }
+    .bars { display: flex; gap: 6px; flex: 1; min-width: 160px; }
+    .bars button { flex: 1; height: 18px; position: relative; }
+    .bars button::before, .bars button i { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--line-strong); }
+    .bars button i { right: auto; width: 0; background: var(--ice); }
+    .bars button.done i { width: 100%; }
+    .bars button.cur i { animation: fill var(--dur, 5s) linear forwards; }
+    .runway.paused .bars button.cur i { animation-play-state: paused; }
+    @keyframes fill { to { width: 100%; } }
+    .ctrl { display: flex; gap: 8px; }
+    .ctrl button { width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s; }
+    .ctrl button:hover { background: var(--ice); color: var(--bg); }
+    .ctrl svg { width: 14px; height: 14px; }
+    .hint { font: 500 11px/1 'Manrope'; letter-spacing: .18em; text-transform: uppercase; color: var(--ice-dim); width: 100%; display: flex; align-items: center; gap: 10px; }
+    .hint .live { width: 6px; height: 6px; border-radius: 50%; background: var(--ice); animation: blink 1.6s infinite; }
+    .runway.paused .hint .live { animation: none; opacity: .4; }
+    @keyframes blink { 50% { opacity: .2; } }
+
+    /* ---------- Other work ---------- */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { height: 34px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; font: 500 11px/1 'Manrope'; letter-spacing: .12em; text-transform: uppercase; color: var(--ice-dim); transition: all .2s; }
+    .chip:hover { color: var(--fog); border-color: var(--line-strong); }
+    .chip.active { background: var(--fog); color: var(--bg); border-color: var(--fog); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3vw, 44px) clamp(12px, 1.6vw, 22px); align-items: start; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .card { text-align: left; display: block; position: relative; }
+    .card .media { display: block; aspect-ratio: 4/5; overflow: hidden; background: var(--bg-2); position: relative; }
+    .card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35) brightness(.85); transition: filter .6s var(--ease), transform 1s var(--ease); }
+    .card:hover img, .card:focus-visible img { filter: none; transform: scale(1.04); }
+    .card .media::after { content: "↗"; position: absolute; top: 12px; right: 14px; font-size: 14px; opacity: 0; transition: opacity .3s; }
+    .card:not(.static):hover .media::after { opacity: 1; }
+    .card .t { display: block; margin-top: 12px; font: 400 14px/1.3 'Inter'; }
+    .card .s { display: block; margin-top: 4px; font: 500 10px/1.5 'Manrope'; letter-spacing: .14em; text-transform: uppercase; color: var(--ice-dim); }
+    .card.static { cursor: default; }
+    .grid:not(.expanded):not(.filtered) .card.extra { display: none; }
+    .card[hidden] { display: none; }
+    .more { display: flex; justify-content: center; margin-top: 44px; }
+    .more[hidden] { display: none; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 24px; border: 1px solid var(--line-strong); border-radius: 999px; font: 500 12px/1 'Manrope'; letter-spacing: .14em; text-transform: uppercase; transition: all .25s; }
+    .btn:hover { background: var(--fog); color: var(--bg); border-color: var(--fog); }
+    .btn.solid { background: var(--ice); color: var(--bg); border-color: var(--ice); font-weight: 600; }
+    .btn.solid:hover { background: var(--fog); }
+
+    /* ---------- Studio ---------- */
+    .studio { border-top: 1px solid var(--line); }
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 110px); }
+    @media (max-width: 860px) { .studio-grid { grid-template-columns: 1fr; } }
+    .studio h2 em { font-style: normal; color: var(--ice); }
+    .studio .copy p { margin: 0 0 18px; color: #c9d2d9; max-width: 56ch; }
+    .services { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .services li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; font: 400 15px/1.4 'Inter'; }
+    .services li span:last-child { font: 500 10px/1.4 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); align-self: center; }
+    .studio-mark { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
+    .studio-mark img { height: 44px; width: auto; }
+    .studio-mark span { font: 400 clamp(20px, 2.2vw, 30px)/1 'Cinzel', Georgia, serif; letter-spacing: .2em; text-transform: uppercase; }
+    .founder { margin-top: 28px; font: 500 11px/1.6 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
+
+    /* ---------- Contact ---------- */
+    .contact { border-top: 1px solid var(--line); text-align: center; padding-bottom: 60px; }
+    .contact h2 { font-size: clamp(40px, 8vw, 120px); letter-spacing: -.03em; }
+    .contact h2 em { font-style: normal; color: var(--ice); }
+    .contact .lede { color: var(--ice-dim); margin: 22px auto 40px; max-width: 48ch; }
+    .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .contact-actions .btn { height: 56px; padding: 0 30px; font-size: 13px; }
+    .socials { display: flex; justify-content: center; gap: 26px; margin-top: 46px; font: 500 11px/1 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); flex-wrap: wrap; }
+    .socials a:hover { color: var(--fog); }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 100px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font: 500 11px/1 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
+    footer .name { font-family: 'Cinzel', serif; letter-spacing: .22em; color: var(--fog); }
+
+    /* ---------- Floating contact (always present after the hero) ---------- */
+    .fab { position: fixed; right: var(--gutter); bottom: 22px; z-index: 90; display: flex; gap: 8px; transform: translateY(140%); opacity: 0; transition: transform .5s var(--ease), opacity .5s; }
+    .fab.show { transform: none; opacity: 1; }
+    .fab a { height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; border-radius: 999px; font: 600 12px/1 'Manrope'; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .fab .mail { background: var(--ice); color: var(--bg); }
+    .fab .wa { background: rgba(17,19,21,.9); border: 1px solid var(--line-strong); width: 48px; padding: 0; justify-content: center; }
+    .fab svg { width: 18px; height: 18px; }
+
+    /* ---------- Mail menu + lightbox (kept from v3) ---------- */
+    .mail-menu { position: absolute; z-index: 150; display: flex; flex-direction: column; min-width: 232px; padding: 6px; background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+    .mail-menu[hidden] { display: none; }
+    .mm-item { display: flex; justify-content: space-between; gap: 14px; padding: 11px 12px; font: 500 12px/1 'Manrope'; letter-spacing: .08em; text-align: left; border-radius: 4px; }
+    .mm-item:hover, .mm-item:focus-visible { background: rgba(176,196,212,.08); }
+    .mail-menu.fixed { position: fixed; }
+    dialog.lightbox { width: min(1200px, 94vw); max-height: 94vh; padding: 0; background: var(--bg); color: var(--fog); border: 1px solid var(--line-strong); }
+    dialog.lightbox::backdrop { background: rgba(5,6,7,.9); backdrop-filter: blur(6px); }
+    .lb-bar { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .lb-title { margin: 0; font: 400 17px/1.3 'Inter'; }
+    .lb-meta { margin: 6px 0 0; font: 500 10px/1.6 'Manrope'; letter-spacing: .14em; text-transform: uppercase; color: var(--ice-dim); }
+    .lb-meta .v { color: var(--fog); }
+    .lb-actions { display: flex; gap: 14px; align-items: center; font: 500 11px/1 'Manrope'; letter-spacing: .12em; text-transform: uppercase; }
+    .lb-close { font-size: 26px; line-height: 1; width: 36px; height: 36px; }
+    .lb-frame { aspect-ratio: 16/9; background: #000; display: grid; place-items: center; }
+    .lb-frame.ig { aspect-ratio: auto; height: min(80vh, 760px); }
+    .lb-frame iframe { width: 100%; height: 100%; border: 0; }
+    .lb-frame.ig iframe { max-width: 480px; }
+    .lb-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .lb-frame .soon { color: var(--ice-dim); font: 500 12px 'Manrope'; letter-spacing: .16em; text-transform: uppercase; }
+    .lb-nav { display: flex; justify-content: center; gap: 16px; align-items: center; padding: 10px; border-top: 1px solid var(--line); }
+    .lb-nav[hidden] { display: none; }
+    .lb-nav button { font-size: 22px; width: 36px; }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-cue i, .nav-cta .dot, .hint .live { animation: none; }
+      .track { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
+  <audio id="introAudio" loop preload="none">
+    <source src="../assets/intro-loop.mp3" type="audio/mpeg" />
+    <source src="../assets/intro-loop.ogg" type="audio/ogg" />
+  </audio>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Tundra Studio — home">
+        <img src="../assets/tundra-logo.png" alt="" />
+        <span>Tundra</span>
+      </a>
+      <div class="nav-links">
+        <a class="l" href="#work" data-en="Work" data-es="Trabajos">Work</a>
+        <a class="l" href="#other" data-en="Other work" data-es="Otros trabajos">Other work</a>
+        <a class="l" href="#studio" data-en="Studio" data-es="Estudio">Studio</a>
+        <button class="snd" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn intro sound on">
+          <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9 22 15M22 9l-6 6"></path></svg>
+        </button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="nav-cta" href="#contact"><span class="dot" aria-hidden="true"></span><span data-en="Contact" data-es="Contacto">Contact</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- 1. Hero: giant client logos on a drum, turned by scroll -->
+    <header class="hero" id="top">
+      <h1 class="sr-only">Tundra Studio — sound design for advertising and film</h1>
+      <div class="stage">
+        <div class="hero-top">
+          <span data-en="Sound for brands &amp; artists" data-es="Sonido para marcas y artistas">Sound for brands &amp; artists</span>
+          <span data-en="Selected clients" data-es="Clientes">Selected clients</span>
+        </div>
+        <div class="scene"><div class="drum" id="drum" aria-hidden="true"></div></div>
+        <p class="sr-only" id="clientsText"></p>
+        <div class="hero-foot">
+          <span data-en="Advertising · Film · Music · Live" data-es="Publicidad · Cine · Música · Shows">Advertising · Film · Music · Live</span>
+          <span class="scroll-cue"><span data-en="Scroll" data-es="Scroll">Scroll</span><i></i></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="strip" aria-hidden="true"><div class="strip-row" id="strip"></div></div>
+
+    <!-- 2. Featured runway -->
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="wrap head reveal">
+        <div>
+          <p class="kicker" data-en="Selected work" data-es="Trabajos destacados">Selected work</p>
+          <h2 id="work-title" data-en="Featured pieces" data-es="Piezas destacadas">Featured pieces</h2>
+        </div>
+      </div>
+      <div class="runway reveal" id="runway">
+        <div class="track" id="track" aria-roledescription="carousel" aria-label="Featured work"></div>
+        <div class="wrap">
+          <div class="runway-ui">
+            <span class="count" id="count">01 <em>/ 06</em></span>
+            <div class="bars" id="bars"></div>
+            <div class="ctrl">
+              <button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+              <button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <p class="hint"><span class="live" aria-hidden="true"></span><span id="hintText"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Other work -->
+    <section class="block" id="other" aria-labelledby="other-title" style="padding-top:0">
+      <div class="wrap head reveal">
+        <div>
+          <p class="kicker" data-en="Other work" data-es="Otros trabajos">Other work</p>
+          <h2 id="other-title" data-en="Across formats." data-es="En todos los formatos.">Across formats.</h2>
+        </div>
+        <div class="filters" role="toolbar" aria-label="Filter work">
+          <button class="chip active" type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todo">All</button>
+          <button class="chip" type="button" data-filter="ads" aria-pressed="false" data-en="Advertising &amp; Brands" data-es="Publicidad y marcas">Advertising &amp; Brands</button>
+          <button class="chip" type="button" data-filter="music" aria-pressed="false" data-en="Music" data-es="Música">Music</button>
+          <button class="chip" type="button" data-filter="live" aria-pressed="false" data-en="Live Shows" data-es="Shows en vivo">Live Shows</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="grid" id="otherGrid"></div>
+        <div class="more" id="moreWrap"><button class="btn" type="button" id="moreBtn" aria-expanded="false">+ More work</button></div>
+      </div>
+    </section>
+
+    <!-- 4. Studio -->
+    <section class="block studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-grid">
+        <div class="reveal">
+          <div class="studio-mark"><img src="../assets/tundra-logo.png" alt="" /><span>Tundra Studio</span></div>
+          <p class="kicker" data-en="The studio" data-es="El estudio">The studio</p>
+          <h2 id="studio-title" data-en="A sound studio for <em>advertising and film</em>." data-es="Un estudio de sonido para <em>publicidad y cine</em>.">A sound studio for <em>advertising and film</em>.</h2>
+          <p class="founder">Jerónimo Sibuet — <span data-en="Founder · Sound Designer" data-es="Fundador · Diseñador de Sonido">Founder · Sound Designer</span></p>
+        </div>
+        <div class="copy reveal">
+          <p data-en="Tundra is a sound studio founded by Jerónimo Sibuet in Buenos Aires. We work alongside production companies and agencies from picture lock to final delivery: sound design, foley, original music, dialogue edit and mix." data-es="Tundra es un estudio de sonido fundado por Jerónimo Sibuet en Buenos Aires. Trabajamos junto a productoras y agencias desde el montaje cerrado hasta la entrega final: diseño de sonido, foley, música original, edición de diálogos y mezcla.">Tundra is a sound studio founded by Jerónimo Sibuet in Buenos Aires. We work alongside production companies and agencies from picture lock to final delivery: sound design, foley, original music, dialogue edit and mix.</p>
+          <p data-en="Our sound has run on campaigns for Adidas, EA Sports FC and Kinderland, on Bizarrap's Bizapop, and on teasers and live show intros for the region's biggest artists." data-es="Nuestro sonido estuvo en campañas para Adidas, EA Sports FC y Kinderland, en el Bizapop de Bizarrap, y en teasers e intros de shows de los artistas más grandes de la región.">Our sound has run on campaigns for Adidas, EA Sports FC and Kinderland, on Bizarrap's Bizapop, and on teasers and live show intros for the region's biggest artists.</p>
+          <ul class="services">
+            <li><span data-en="Sound Design" data-es="Diseño de Sonido">Sound Design</span><span>01</span></li>
+            <li><span>Foley</span><span>02</span></li>
+            <li><span data-en="Original Music" data-es="Música Original">Original Music</span><span>03</span></li>
+            <li><span data-en="Dialogue Edit" data-es="Edición de Diálogos">Dialogue Edit</span><span>04</span></li>
+            <li><span data-en="Film Mix — Stereo, 5.1 &amp; Dolby Atmos" data-es="Mezcla para cine — Estéreo, 5.1 y Dolby Atmos">Film Mix — Stereo, 5.1 &amp; Dolby Atmos</span><span>05</span></li>
+            <li><span data-en="Sound Design for Live Shows" data-es="Diseño de sonido para shows en vivo">Sound Design for Live Shows</span><span>06</span></li>
+            <li><span data-en="Social &amp; Digital Campaigns" data-es="Campañas para redes y digital">Social &amp; Digital Campaigns</span><span>07</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="block contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap reveal">
+        <p class="kicker" data-en="Start a project" data-es="Empecemos un proyecto">Start a project</p>
+        <h2 id="contact-title" data-en="Let's make it <em>sound</em>." data-es="Hagamos que <em>suene</em>.">Let's make it <em>sound</em>.</h2>
+        <p class="lede" data-en="Send us your brief or tell us what you're working on. We'll get back to you by email." data-es="Envianos tu brief o contanos en qué estás trabajando. Te respondemos por correo.">Send us your brief or tell us what you're working on. We'll get back to you by email.</p>
+        <div class="contact-actions">
+          <a class="btn solid mailto-link" href="mailto:tundrastudio.sfx@gmail.com"><span data-en="Send a brief" data-es="Enviar brief">Send a brief</span><span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://wa.me/5491169531073" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="socials">
+          <a href="https://www.instagram.com/tundrastudio.sfx/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.linkedin.com/company/tundrastudio-sfx" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://vimeo.com/tundrastudio" target="_blank" rel="noopener noreferrer">Vimeo ↗</a>
+          <a href="https://gamma.app/docs/Tundra-Studio-p683287wyrasepy?mode=doc" target="_blank" rel="noopener noreferrer">Credentials ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="name">Tundra Studio</span>
+      <span>© <span id="year"></span> · Buenos Aires, Argentina</span>
+      <span>tundrastudio.sfx@gmail.com</span>
+    </div>
+  </footer>
+
+  <div class="fab" id="fab">
+    <a class="wa" href="https://wa.me/5491169531073" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+    <a class="mail mailto-link" href="mailto:tundrastudio.sfx@gmail.com"><span data-en="Start a project" data-es="Empezar proyecto">Start a project</span><span aria-hidden="true">↗</span></a>
+  </div>
+
+  <div class="mail-menu" id="mailMenu" role="menu" hidden>
+    <a class="mm-item" id="mmApp" role="menuitem" href="mailto:tundrastudio.sfx@gmail.com"><span class="mm-label"></span><span aria-hidden="true">↗</span></a>
+    <a class="mm-item" id="mmGmail" role="menuitem" href="#" target="_blank" rel="noopener noreferrer"><span class="mm-label"></span><span aria-hidden="true">↗</span></a>
+    <button class="mm-item" id="mmCopy" role="menuitem" type="button"><span class="mm-label"></span><span aria-hidden="true">⧉</span></button>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-bar">
+      <div><h2 class="lb-title" id="lbTitle">Project</h2><p class="lb-meta" id="lbMeta" hidden></p></div>
+      <div class="lb-actions"><a id="lbExt" target="_blank" rel="noopener noreferrer" hidden></a><button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button></div>
+    </div>
+    <div class="lb-frame" id="lbFrame"></div>
+    <div class="lb-nav" id="lbNav" hidden><button type="button" id="lbPrev" aria-label="Previous">‹</button><span id="lbCount"></span><button type="button" id="lbNext" aria-label="Next">›</button></div>
+  </dialog>
+
+  <script>
+  /* ================= Content ================= */
+  /* Clients by importance: tier 1 is the largest. Set logo:'file.png' once the PNG is in assets/clients/. */
+  const CLIENTS = [
+    { n:'Bizarrap', tier:1, f:'grot' }, { n:'Adidas', tier:1, f:'wide' }, { n:'EA Sports FC', tier:1, f:'grot' },
+    { n:'Prime Video', tier:1, f:'wide' }, { n:'Rauw Alejandro', tier:1, f:'italic' }, { n:'Eladio Carrión', tier:1, f:'serif' },
+    { n:'Emilia', tier:2, f:'italic' }, { n:'Duki', tier:2, f:'grot' }, { n:'Milo J', tier:2, f:'cond' },
+    { n:'Nicki Nicole', tier:2, f:'light' }, { n:'Kinderland', tier:2, f:'wide' }, { n:'Caliente TV', tier:2, f:'cond' },
+    { n:'María Becerra', tier:3, f:'italic' }, { n:'Ysy A', tier:3, f:'grot' }, { n:'Khea', tier:3, f:'serif' },
+    { n:'Radio Disney', tier:3, f:'wide' }, { n:'Eiras', tier:3, f:'serif' }, { n:'Branca', tier:3, f:'cond' }, { n:'AYNOTDEAD', tier:3, f:'light' }
+  ];
+  const L = { client:['Client','Cliente'], agency:['Agency','Agencia'], production:['Production','Productora'], direction:['Direction','Dirección'] };
+  /* Featured: credits are shown only in the viewer. */
+  const FEATURED = [
+    { t:'Bizarrap — Bizapop', v:'yt:gZhAuUTndEQ', img:'bizapop.jpg', en:'Short Film · Sound Design · Foley · Mix · Score', es:'Cortometraje · Diseño de Sonido · Foley · Mezcla · Banda Sonora', cr:{production:'Rebolución'} },
+    { t:'Adidas — Forum 2000 x BZRP', v:'yt:QCZB48D77n8', img:'adidas-bzrp.jpg', en:'Advertising · Sound Design · Foley · Mix', es:'Publicidad · Diseño de Sonido · Foley · Mezcla', cr:{production:'Dale Play Records'} },
+    { t:'Rauw Alejandro — Cosa Nuestra', v:'yt:6D10_CDFwJ0', img:'rauw.jpg', en:'Sound Design · Dialogue Edit · Foley · Mix', es:'Diseño de Sonido · Edición de Diálogos · Foley · Mezcla', cr:{direction:'Martín Seipel'} },
+    { t:'Kinderland', v:'yt:jbP2dRA9Gbs', img:'kinderland.jpg', en:'Advertising · Sound Design · Foley · Mix', es:'Publicidad · Diseño de Sonido · Foley · Mezcla', cr:{direction:'Julita Conde'} },
+    { t:'Bizarrap — Music Session #55 · Teaser', v:'yt:GHnkC5XJaTk', img:'bzrat.jpg', en:'Sound Design · Original Music · Foley · Mix', es:'Diseño de Sonido · Música Original · Foley · Mezcla', cr:{direction:'Julita Conde'} },
+    { t:'LIT Killah — SnipeZ', v:'yt:J3qDc6aR9T4', img:'snipez.jpg', en:'Album Teaser · Sound Design · Foley · Mix', es:'Teaser de Álbum · Diseño de Sonido · Foley · Mezcla', cr:{direction:'Agustín Portela'} }
+  ];
+  /* Other work, in the agreed order; the first eight are visible, the rest behind "+ More". */
+  const OTHER = [
+    { t:'Eladio Carrión — Corsa', v:'ig:DXrYSyntVqV', img:'eladio.jpg', cat:'music', en:'Teaser · Sound Design · 2026', es:'Teaser · Diseño de Sonido · 2026', cr:{production:'Anestesia AV'} },
+    { t:'Ysy A — Radio Club Hits', v:'yt:inS2lWLeLIg', img:'ysy-a.jpg', cat:'music', en:'Album / Film · Sound Design · 2024', es:'Álbum / Film · Diseño de Sonido · 2024', cr:{production:'Arena Collective'} },
+    { t:'Milo J — Paraíso', v:'yt:MhKD3ERzdlk', img:'milo-j.jpg', cat:'music', en:'Track · Sound Design · 2025', es:'Canción · Diseño de Sonido · 2025', cr:{production:'Arena Collective'} },
+    { t:'Khea — Navi', v:'ig:C4WofY3sXcT', img:'khea.jpg', cat:'music', en:'Music Video · Sound Design · 2024', es:'Video Clip · Diseño de Sonido · 2024', cr:{direction:'Martín Seipel'} },
+    { t:'Prime Video', v:'ig:DIRyEpjvUNY', img:'prime-video.jpg', cat:'ads', en:'Advertising · Sound Design · 2025', es:'Publicidad · Diseño de Sonido · 2025', cr:{} },
+    { t:'EA Sports FC', v:'', img:'ea-fc.jpg', cat:'ads', en:'Advertising · Sound Design · 2026', es:'Publicidad · Diseño de Sonido · 2026', cr:{production:'Arena Collective'}, still:true },
+    { t:'EIRAS', v:'ig:DSdahr3jvcK,ig:DUGqcONDswq,ig:DTvnv8NDGdh', img:'eiras.jpg', cat:'ads', en:'Advertising · Sound Design · Mix · 2025', es:'Publicidad · Diseño de Sonido · Mezcla · 2025', cr:{} },
+    { t:'Bhavi — Bhavilonia', v:'yt:oBomINWbAPs', img:'bhavi.jpg', cat:'music', en:'Album Promo · Sound Design · 2024', es:'Promo de Álbum · Diseño de Sonido · 2024', cr:{direction:'Agustín Portela'} },
+    { t:'Emilia & Nicki Nicole — Intoxicao', v:'yt:dPjA_lBdoU0', img:'intoxicao.jpg', cat:'music', en:'Music Video · Sound Design · 2022', es:'Video Clip · Diseño de Sonido · 2022', cr:{} },
+    { t:'Emilia — .mp3 Tour', v:'', img:'emilia.jpg', cat:'live', en:'Show · Sound Design · 2024', es:'Show · Diseño de Sonido · 2024', cr:{direction:'Julita Conde'} },
+    { t:'Milo J — La Tola y el Velero', v:'yt:v-Oz3AGLFVI', img:'milo-j.jpg', cat:'music', en:'Track · Sound Design · 2025', es:'Canción · Diseño de Sonido · 2025', cr:{} },
+    { t:'Duki — Ameri', v:'', img:'duki.jpg', cat:'music', en:'Teaser · Sound Design · 2024', es:'Teaser · Diseño de Sonido · 2024', cr:{production:'Anestesia AV'} },
+    { t:'Bizarrap — Show Buenos Aires', v:'', img:'bzrp-show.jpg', cat:'live', en:'Show Teaser · Sound Design · 2023', es:'Teaser de Show · Diseño de Sonido · 2023', cr:{direction:'Julita Conde'} },
+    { t:'Caliente TV', v:'', img:'caliente-tv.jpg', cat:'ads', en:'Advertising · Sound Design · 2026', es:'Publicidad · Diseño de Sonido · 2026', cr:{} },
+    { t:'Nicki Nicole — Naiki', v:'', img:'nicki.jpg', cat:'music', en:'Teaser · Sound Design · 2024', es:'Teaser · Diseño de Sonido · 2024', cr:{production:'Anestesia AV'} },
+    { t:'Milo J — A Vos', v:'yt:IyKkj3fZX1w@155', img:'milo-j.jpg', cat:'music', en:'Track · Sound Design · Mix · 2024', es:'Canción · Diseño de Sonido · Mezcla · 2024', cr:{} },
+    { t:'Cerounno — TUVEM', v:'yt:9M3wKdJyWGw', img:'cerounno.jpg', cat:'live', en:'Show · Sound Design · 2025', es:'Show · Diseño de Sonido · 2025', cr:{} },
+    { t:'Soui Uno — Punto de Quiebre', v:'yt:ixwEWmGtt5I', img:'soui-uno.jpg', cat:'music', en:'Album · Sound Design · 2026', es:'Álbum · Diseño de Sonido · 2026', cr:{} },
+    { t:'La Joaqui', v:'', img:'la-joaqui.jpg', cat:'live', en:'Show · Sound Design · 2025', es:'Show · Diseño de Sonido · 2025', cr:{direction:'Julita Conde'} },
+    { t:'Radio Disney', v:'', img:'radio-disney.jpg', cat:'live', en:'Show · Sound Design · 2023', es:'Show · Diseño de Sonido · 2023', cr:{direction:'Julita Conde'} }
+  ];
+  const IMG = '../assets/work/';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const es = () => document.documentElement.lang === 'es';
+  const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+  /* ================= Render ================= */
+  const drum = document.getElementById('drum');
+  /* Interleave tiers so big and small names alternate around the drum. */
+  const byTier = [1, 2, 3].map((t) => CLIENTS.filter((c) => c.tier === t));
+  const ORDER = [];
+  for (let i = 0; ORDER.length < CLIENTS.length; i++) byTier.forEach((t) => { if (t[i]) ORDER.push(t[i]); });
+  ORDER.forEach((c) => {
+    const el = document.createElement('div');
+    el.className = 'item t' + c.tier + ' f-' + c.f;
+    el.innerHTML = c.logo ? '<img class="in" src="../assets/clients/' + esc(c.logo) + '" alt="">' : '<span class="in">' + esc(c.n) + '</span>';
+    drum.appendChild(el);
+  });
+  document.getElementById('clientsText').textContent = 'Clients: ' + CLIENTS.map((c) => c.n).join(', ');
+  const strip = document.getElementById('strip');
+  strip.innerHTML = [...CLIENTS, ...CLIENTS, ...CLIENTS].map((c) => '<span>' + esc(c.n) + '</span>').join('');
+
+  const track = document.getElementById('track'), bars = document.getElementById('bars');
+  FEATURED.forEach((w, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slide work'; b.dataset.i = i; b.dataset.set = 'f';
+    b.setAttribute('aria-label', w.t);
+    b.innerHTML = '<div class="media"><img src="' + IMG + w.img + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async"></div>' +
+      '<span class="play" aria-hidden="true">▶</span>' +
+      '<div class="cap"><span class="t">' + esc(w.t) + '</span><span class="s" data-en="' + esc(w.en) + '" data-es="' + esc(w.es) + '">' + esc(w.en) + '</span></div>';
+    track.appendChild(b);
+    const bar = document.createElement('button');
+    bar.type = 'button'; bar.setAttribute('aria-label', String(i + 1)); bar.innerHTML = '<i></i>';
+    bar.addEventListener('click', () => { go(i); });
+    bars.appendChild(bar);
+  });
+
+  const grid = document.getElementById('otherGrid');
+  OTHER.forEach((w, i) => {
+    const playable = !!w.v || w.still;
+    const el = document.createElement(playable ? 'button' : 'div');
+    if (playable) el.type = 'button';
+    el.className = 'card work reveal' + (i >= 8 ? ' extra' : '') + (playable ? '' : ' static');
+    el.dataset.i = i; el.dataset.set = 'o'; el.dataset.cat = w.cat;
+    el.innerHTML = '<span class="media"><img src="' + IMG + w.img + '" alt="" loading="lazy" decoding="async"></span>' +
+      '<span class="t">' + esc(w.t) + '</span><span class="s" data-en="' + esc(w.en) + '" data-es="' + esc(w.es) + '">' + esc(w.en) + '</span>';
+    grid.appendChild(el);
+  });
+
+  /* ================= Language ================= */
+  const emailAddress = 'tundrastudio.sfx@gmail.com';
+  const mailtoFor = (lang) => {
+    const subject = lang === 'es' ? 'Consulta de proyecto — Tundra Studio' : 'Project inquiry — Tundra Studio';
+    const body = lang === 'es'
+      ? 'Hola Tundra Studio,\n\nMe gustaría consultar por un proyecto.\n\nProyecto / marca:\nAgencia / productora:\nFecha de entrega:\nPresupuesto estimado:\n\nBrief:\n'
+      : 'Hello Tundra Studio,\n\nI would like to discuss a project.\n\nProject / brand:\nAgency / production company:\nDelivery date:\nEstimated budget:\n\nBrief:\n';
+    return 'mailto:' + emailAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  };
+  function setLang(lang) {
+    const l = lang === 'es' ? 'es' : 'en';
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach((el) => { const t = el.getAttribute('data-' + l); if (t !== null) el.innerHTML = t; });
+    document.querySelectorAll('.lang button').forEach((b) => { const on = b.dataset.lang === l; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('.mailto-link').forEach((a) => { a.href = mailtoFor(l); });
+    paintMailMenu(); paintMore(); paintSound(); paintHint();
+    try { localStorage.setItem('tundra-lang', l); } catch (e) {}
+  }
+
+  /* ================= Hero ring + strip (scroll-linked) ================= */
+  const hero = document.getElementById('top');
+  const items = [...drum.children];
+  let spin = 0, last = performance.now(), R = 1000;
+  /* Space items by their real width so the gaps around the drum are even. */
+  function layoutDrum() {
+    const gap = Math.max(70, innerWidth * 0.15);
+    const widths = items.map((el) => el.firstElementChild.offsetWidth + gap);
+    const C = widths.reduce((a, b) => a + b, 0);
+    R = C / (2 * Math.PI);
+    let acc = 0;
+    items.forEach((el, i) => {
+      el._a = ((acc + widths[i] / 2) / C) * 360; acc += widths[i];
+    });
+    if (!layoutDrum.done) { spin = items[0]._a; layoutDrum.done = true; }  /* open on the first (biggest) name */
+  }
+  function heroProgress() {
+    const span = hero.offsetHeight - innerHeight;
+    return Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span));
+  }
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    if (!reduce) spin += dt * 0.004;            /* slow idle drift */
+    const p = heroProgress();
+    const angle = spin + p * 360;                /* one full turn across the hero */
+    items.forEach((el) => {
+      let a = ((el._a - angle) % 360 + 360) % 360; if (a > 180) a -= 360;
+      const k = Math.max(0, 1 - Math.abs(a) / 40);   /* fade out away from the front */
+      if (!k) { el.style.visibility = 'hidden'; return; }
+      const r = a * Math.PI / 180;
+      el.style.visibility = 'visible';
+      el.style.opacity = (k * k).toFixed(3);
+      el.style.transform = 'translateX(' + (R * Math.sin(r)).toFixed(1) + 'px) perspective(1600px) translateZ(' + (R * (Math.cos(r) - 1)).toFixed(1) + 'px) rotateY(' + a.toFixed(2) + 'deg)';
+    });
+    strip.style.transform = 'translate3d(' + (-(scrollY * 0.35) % (strip.scrollWidth / 3)) + 'px,0,0)';
+    requestAnimationFrame(frame);
+  }
+  layoutDrum();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layoutDrum);
+  addEventListener('load', layoutDrum); addEventListener('resize', layoutDrum);
+  requestAnimationFrame(frame);
+
+  /* ================= Featured runway ================= */
+  const runway = document.getElementById('runway');
+  const slides = [...track.children], barEls = [...bars.children];
+  const DUR = 5000;
+  let cur = 0, timer = null, paused = false, userPaused = false, visible = false;
+  runway.style.setProperty('--dur', DUR + 'ms');
+  function paint() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    barEls.forEach((b, i) => { b.classList.toggle('done', i < cur); b.classList.remove('cur'); });
+    void bars.offsetWidth; barEls[cur].classList.add('cur');
+    document.getElementById('count').innerHTML = String(cur + 1).padStart(2, '0') + ' <em>/ ' + String(slides.length).padStart(2, '0') + '</em>';
+  }
+  function go(i, fromScroll) {
+    cur = (i + slides.length) % slides.length;
+    if (!fromScroll) { const s = slides[cur]; track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    paint(); schedule();
+  }
+  function schedule() { clearTimeout(timer); if (!paused && !userPaused && visible) timer = setTimeout(() => go(cur + 1), DUR); }
+  function setPaused(p) { paused = p; runway.classList.toggle('paused', paused || userPaused || !visible); schedule(); }
+  function paintHint() {
+    const n = slides.length;
+    document.getElementById('hintText').textContent = userPaused
+      ? (es() ? n + ' piezas destacadas · en pausa' : n + ' featured pieces · paused')
+      : (es() ? n + ' piezas destacadas · pasando solas — deslizá para ver más' : n + ' featured pieces · auto-playing — swipe for more');
+    const pb = document.getElementById('pause');
+    pb.setAttribute('aria-label', userPaused ? (es() ? 'Reanudar' : 'Play') : (es() ? 'Pausar' : 'Pause'));
+    pb.innerHTML = userPaused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>';
+  }
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  document.getElementById('pause').onclick = () => { userPaused = !userPaused; paintHint(); setPaused(paused); };
+  runway.addEventListener('mouseenter', () => setPaused(true));
+  runway.addEventListener('mouseleave', () => setPaused(false));
+  runway.addEventListener('focusin', () => setPaused(true));
+  runway.addEventListener('focusout', () => setPaused(false));
+  let st;
+  track.addEventListener('scroll', () => {
+    clearTimeout(st);
+    st = setTimeout(() => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (best !== cur) go(best, true);
+    }, 120);
+  }, { passive: true });
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(paused); }, { threshold: 0.4 }).observe(runway);
+  addEventListener('resize', () => go(cur));
+  paint();
+
+  /* ================= Other work: filters + more ================= */
+  document.querySelectorAll('.chip').forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    document.querySelectorAll('.chip').forEach((c) => { const on = c === chip; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+    grid.querySelectorAll('.card').forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+    grid.classList.toggle('filtered', f !== 'all');
+    document.getElementById('moreWrap').hidden = f !== 'all';
+  }));
+  function paintMore() {
+    const btn = document.getElementById('moreBtn'); const open = grid.classList.contains('expanded');
+    btn.textContent = open ? (es() ? '− Ver menos' : '− Show less') : (es() ? '+ Más trabajos' : '+ More work');
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  document.getElementById('moreBtn').addEventListener('click', () => {
+    grid.classList.toggle('expanded'); paintMore();
+    grid.querySelectorAll('.card.extra').forEach((c) => c.classList.add('in'));
+  });
+
+  /* ================= Lightbox ================= */
+  const lb = document.getElementById('lightbox'), lbFrame = document.getElementById('lbFrame');
+  let media = [], mi = 0, mTitle = '', lastTrigger = null;
+  function src(entry) {
+    const k = entry.indexOf(':'); const type = entry.slice(0, k); const [id, start] = entry.slice(k + 1).split('@');
+    const t = start && /^\d+$/.test(start) ? start : '';
+    if (type === 'yt' && /^[\w-]+$/.test(id)) return { kind: 'yt', src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1' + (t ? '&start=' + t : ''), ext: 'https://www.youtube.com/watch?v=' + id + (t ? '&t=' + t + 's' : '') };
+    if (type === 'vimeo' && /^\d+$/.test(id)) return { kind: 'vimeo', src: 'https://player.vimeo.com/video/' + id + '?title=0&byline=0&portrait=0', ext: 'https://vimeo.com/' + id };
+    if (type === 'ig' && /^[\w-]+$/.test(id)) return { kind: 'ig', src: 'https://www.instagram.com/p/' + id + '/embed/', ext: 'https://www.instagram.com/p/' + id + '/' };
+    return null;
+  }
+  function renderMedia() {
+    lbFrame.replaceChildren();
+    const m = src(media[mi] || '');
+    lbFrame.classList.toggle('ig', !!m && m.kind === 'ig');
+    if (m) { const f = document.createElement('iframe'); f.src = m.src; f.title = mTitle; f.allow = 'fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; lbFrame.appendChild(f); }
+    const nav = document.getElementById('lbNav'), ext = document.getElementById('lbExt');
+    nav.hidden = media.length < 2;
+    if (media.length > 1) document.getElementById('lbCount').textContent = (mi + 1) + ' / ' + media.length;
+    if (m) { ext.href = m.ext; ext.textContent = (m.kind === 'ig' ? 'Instagram' : m.kind === 'vimeo' ? 'Vimeo' : 'YouTube') + ' ↗'; ext.hidden = false; } else ext.hidden = true;
+  }
+  function openWork(el) {
+    const w = (el.dataset.set === 'f' ? FEATURED : OTHER)[+el.dataset.i];
+    lastTrigger = el; mTitle = w.t;
+    document.getElementById('lbTitle').textContent = w.t;
+    const meta = document.getElementById('lbMeta'); meta.replaceChildren();
+    Object.entries(w.cr).forEach(([k, v]) => {
+      if (meta.childNodes.length) meta.append('  ·  ');
+      meta.append(L[k][es() ? 1 : 0] + ': ');
+      const s = document.createElement('span'); s.className = 'v'; s.textContent = v; meta.append(s);
+    });
+    meta.hidden = !meta.childNodes.length;
+    media = w.v ? w.v.split(',') : []; mi = 0;
+    if (media.length) renderMedia();
+    else { lbFrame.replaceChildren(); lbFrame.classList.remove('ig'); const i = document.createElement('img'); i.src = IMG + w.img; i.alt = w.t; lbFrame.appendChild(i); document.getElementById('lbNav').hidden = true; document.getElementById('lbExt').hidden = true; }
+    stopSound();
+    lb.showModal(); document.body.classList.add('dialog-open');
+    setPaused(true);
+  }
+  function closeLb() { if (lb.open) lb.close(); }
+  lb.addEventListener('close', () => { lbFrame.replaceChildren(); media = []; document.body.classList.remove('dialog-open'); setPaused(false); lastTrigger && lastTrigger.focus({ preventScroll: true }); });
+  document.getElementById('lbClose').onclick = closeLb;
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.getElementById('lbPrev').onclick = () => { mi = (mi - 1 + media.length) % media.length; renderMedia(); };
+  document.getElementById('lbNext').onclick = () => { mi = (mi + 1) % media.length; renderMedia(); };
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('.work'); if (!w || w.classList.contains('static')) return;
+    if (w.classList.contains('slide') && +w.dataset.i !== cur) { go(+w.dataset.i); return; }  /* side slides first come to centre */
+    openWork(w);
+  });
+
+  /* ================= Sound toggle (never automatic) ================= */
+  const audio = document.getElementById('introAudio'), soundBtn = document.getElementById('soundBtn');
+  let soundOn = false;
+  function paintSound() {
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.setAttribute('aria-label', soundOn ? (es() ? 'Apagar sonido' : 'Turn sound off') : (es() ? 'Activar sonido' : 'Turn sound on'));
+    soundBtn.querySelector('svg').innerHTML = soundOn
+      ? '<path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.8 6a9 9 0 0 1 0 12"></path>'
+      : '<path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9 22 15M22 9l-6 6"></path>';
+  }
+  function stopSound() { if (soundOn) { audio.pause(); audio.currentTime = 0; soundOn = false; paintSound(); } }
+  soundBtn.addEventListener('click', async () => { if (soundOn) return stopSound(); try { await audio.play(); soundOn = true; } catch (e) {} paintSound(); });
+
+  /* ================= Mail menu ================= */
+  const menu = document.getElementById('mailMenu');
+  function gmailFor(lang) { const q = new URLSearchParams(mailtoFor(lang).split('?')[1]); return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(emailAddress) + '&su=' + encodeURIComponent(q.get('subject') || '') + '&body=' + encodeURIComponent(q.get('body') || ''); }
+  function paintMailMenu() {
+    const l = es() ? 'es' : 'en';
+    document.getElementById('mmApp').href = mailtoFor(l);
+    document.getElementById('mmGmail').href = gmailFor(l);
+    document.querySelector('#mmApp .mm-label').textContent = es() ? 'Abrir app de mail' : 'Open email app';
+    document.querySelector('#mmGmail .mm-label').textContent = es() ? 'Abrir en Gmail' : 'Open in Gmail';
+    document.querySelector('#mmCopy .mm-label').textContent = es() ? 'Copiar mail' : 'Copy email';
+  }
+  function closeMenu() { menu.hidden = true; }
+  function openMenu(trigger) {
+    paintMailMenu(); menu.hidden = false;
+    const fixed = !!trigger.closest('.fab'); menu.classList.toggle('fixed', fixed);
+    const r = trigger.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    let left = Math.max(12, Math.min(r.left + (r.width - w) / 2, innerWidth - w - 12));
+    let top = fixed ? r.top - h - 10 : r.bottom + 8;
+    menu.style.left = (left + (fixed ? 0 : scrollX)) + 'px';
+    menu.style.top = (top + (fixed ? 0 : scrollY)) + 'px';
+    document.getElementById('mmApp').focus();
+  }
+  document.querySelectorAll('.mailto-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); menu.hidden ? openMenu(a) : closeMenu(); }));
+  document.getElementById('mmCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(emailAddress); } catch (e) {}
+    document.querySelector('#mmCopy .mm-label').textContent = es() ? 'Copiado ✓' : 'Copied ✓';
+    setTimeout(() => { paintMailMenu(); closeMenu(); }, 1300);
+  });
+  ['mmApp', 'mmGmail'].forEach((id) => document.getElementById(id).addEventListener('click', () => setTimeout(closeMenu, 50)));
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  addEventListener('resize', closeMenu);
+
+  /* ================= Nav state, floating contact, reveal ================= */
+  const fab = document.getElementById('fab'), contact = document.getElementById('contact');
+  const links = [...document.querySelectorAll('.nav-links a.l')];
+  function onScroll() {
+    const pastHero = scrollY > hero.offsetHeight - innerHeight * 0.6;
+    const atContact = contact.getBoundingClientRect().top < innerHeight * 0.8;
+    fab.classList.toggle('show', pastHero && !atContact);
+    let id = '';
+    ['work', 'other', 'studio'].forEach((s) => { if (document.getElementById(s).getBoundingClientRect().top < innerHeight * 0.4) id = s; });
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    if (!menu.hidden && menu.classList.contains('fixed')) closeMenu();
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((es_) => es_.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let saved = 'en'; try { saved = localStorage.getItem('tundra-lang') || 'en'; } catch (e) {}
+  setLang(saved);
+  </script>
+</body>
+</html>

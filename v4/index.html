@@ -64,27 +64,29 @@
     .snd svg { width: 15px; height: 15px; }
     @media (max-width: 860px) { .nav-links a.l, .snd { display: none; } .hero-foot > span:first-child { max-width: 60%; } .brand span { font-size: 13px; letter-spacing: .16em; } .nav-cta { padding: 0 14px; height: 34px; } }
 
-    /* ---------- Hero: giant client drum, turned by scroll ---------- */
-    .hero { position: relative; height: 260vh; }
-    .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-    .stage::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-    .scene { position: absolute; inset: 0; }
-    .drum { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
-    .drum .item { position: absolute; left: 0; top: 0; width: max-content; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: opacity, transform; }
-    .drum .in { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; color: var(--fog); line-height: .9; text-transform: uppercase; }
-    .drum img.in { width: auto; max-width: none; filter: brightness(0) invert(1); }
-    .drum .t1 .in { font-size: clamp(64px, 14vw, 240px); }
-    .drum .t2 .in { font-size: clamp(46px, 9.5vw, 160px); }
-    .drum .t3 .in { font-size: clamp(34px, 6.5vw, 110px); }
-    .drum .t1 img.in { height: clamp(70px, 15vw, 250px); }
-    .drum .t2 img.in { height: clamp(52px, 10vw, 170px); }
-    .drum .t3 img.in { height: clamp(38px, 7vw, 120px); }
-    .f-grot .in { font-family: 'Archivo Black', 'Manrope', sans-serif; letter-spacing: -.02em; }
-    .f-wide .in { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -.03em; }
-    .f-light .in { font-family: 'Manrope', sans-serif; font-weight: 300; letter-spacing: .08em; }
-    .f-serif .in { font-family: 'Cinzel', serif; font-weight: 500; letter-spacing: .04em; }
-    .f-italic .in { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none; letter-spacing: -.01em; }
-    .f-cond .in { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .01em; }
+    /* ---------- Hero: lanes of client names, drifting in opposite directions ---------- */
+    .hero { position: relative; }
+    .stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h); }
+    .lanes { display: flex; flex-direction: column; gap: clamp(6px, 1.4vw, 22px); transform: rotate(-4deg) scale(1.08); }
+    .lane { overflow: visible; white-space: nowrap; }
+    .lane-row { display: flex; align-items: center; width: max-content; will-change: transform; }
+    .lane .item { flex: none; padding: 0 clamp(22px, 3.4vw, 60px); color: var(--fog); line-height: 1; text-transform: uppercase; display: flex; align-items: center; }
+    .lane .item::after { content: ""; width: clamp(6px, .7vw, 10px); height: clamp(6px, .7vw, 10px); border-radius: 50%; background: var(--ice-dim); opacity: .5; margin-left: clamp(44px, 6.8vw, 120px); }
+    .lane .item img { width: auto; filter: brightness(0) invert(1); }
+    .lane .t1 { font-size: clamp(48px, 8.6vw, 150px); }
+    .lane .t2 { font-size: clamp(36px, 6vw, 104px); opacity: .82; }
+    .lane .t3 { font-size: clamp(28px, 4.2vw, 74px); opacity: .62; }
+    .lane .t1 img { height: clamp(50px, 9vw, 156px); }
+    .lane .t2 img { height: clamp(38px, 6.4vw, 110px); }
+    .lane .t3 img { height: clamp(30px, 4.6vw, 80px); }
+    @media (max-width: 700px) { .lane .t1 { font-size: 15vw; } .lane .t2 { font-size: 11vw; } .lane .t3 { font-size: 8.5vw; } .lanes { gap: 14px; } }
+    .lane:nth-child(even) .item { color: transparent; -webkit-text-stroke: 1px rgba(232,237,241,.75); }
+    .f-grot { font-family: 'Archivo Black', 'Manrope', sans-serif; letter-spacing: -.02em; }
+    .f-wide { font-family: 'Manrope', sans-serif; font-weight: 600; letter-spacing: -.03em; }
+    .f-light { font-family: 'Manrope', sans-serif; font-weight: 300; letter-spacing: .08em; }
+    .f-serif { font-family: 'Cinzel', serif; font-weight: 500; letter-spacing: .04em; }
+    .f-italic { font-family: 'Instrument Serif', serif; font-style: italic; text-transform: none !important; letter-spacing: -.01em; }
+    .f-cond { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .01em; }
     .hero-top { position: absolute; top: calc(var(--nav-h) + 26px); left: 0; right: 0; z-index: 3; padding: 0 var(--gutter); display: flex; justify-content: space-between; gap: 20px; font: 500 11px/1.6 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hero-foot { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 3; display: flex; justify-content: space-between; align-items: end; padding: 0 var(--gutter); font: 500 11px/1.5 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
@@ -92,10 +94,6 @@
     .scroll-cue i { width: 1px; height: 38px; background: linear-gradient(var(--ice), transparent); animation: cue 2s var(--ease) infinite; transform-origin: top; }
     @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-    /* ---------- Client strip (moves with scroll) ---------- */
-    .strip { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; }
-    .strip-row { display: flex; gap: 56px; width: max-content; will-change: transform; font: 500 13px/1 'Manrope'; letter-spacing: .24em; text-transform: uppercase; color: var(--ice-dim); }
-    .strip-row span::after { content: "✕"; margin-left: 56px; font-size: 8px; opacity: .45; vertical-align: middle; }
 
     /* ---------- Sections ---------- */
     section.block { padding: clamp(80px, 11vw, 150px) 0; }
@@ -259,7 +257,7 @@
   </nav>
 
   <main id="main">
-    <!-- 1. Hero: giant client logos on a drum, turned by scroll -->
+    <!-- 1. Hero: lanes of client names drifting in opposite directions; scrolling speeds them up -->
     <header class="hero" id="top">
       <h1 class="sr-only">Tundra Studio — sound design for advertising and film</h1>
       <div class="stage">
@@ -267,7 +265,7 @@
           <span data-en="Sound for brands &amp; artists" data-es="Sonido para marcas y artistas">Sound for brands &amp; artists</span>
           <span data-en="Selected clients" data-es="Clientes">Selected clients</span>
         </div>
-        <div class="scene"><div class="drum" id="drum" aria-hidden="true"></div></div>
+        <div class="lanes" id="lanes" aria-hidden="true"></div>
         <p class="sr-only" id="clientsText"></p>
         <div class="hero-foot">
           <span data-en="Advertising · Film · Music · Live" data-es="Publicidad · Cine · Música · Shows">Advertising · Film · Music · Live</span>
@@ -276,7 +274,6 @@
       </div>
     </header>
 
-    <div class="strip" aria-hidden="true"><div class="strip-row" id="strip"></div></div>
 
     <!-- 2. Featured runway -->
     <section class="block" id="work" aria-labelledby="work-title">
@@ -446,20 +443,24 @@
   const esc = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 
   /* ================= Render ================= */
-  const drum = document.getElementById('drum');
-  /* Interleave tiers so big and small names alternate around the drum. */
+  const lanesEl = document.getElementById('lanes');
+  const LANES = 4;
+  /* Interleave tiers, then deal names round-robin into the lanes so every lane mixes sizes. */
   const byTier = [1, 2, 3].map((t) => CLIENTS.filter((c) => c.tier === t));
   const ORDER = [];
   for (let i = 0; ORDER.length < CLIENTS.length; i++) byTier.forEach((t) => { if (t[i]) ORDER.push(t[i]); });
-  ORDER.forEach((c) => {
-    const el = document.createElement('div');
-    el.className = 'item t' + c.tier + ' f-' + c.f;
-    el.innerHTML = c.logo ? '<img class="in" src="../assets/clients/' + esc(c.logo) + '" alt="">' : '<span class="in">' + esc(c.n) + '</span>';
-    drum.appendChild(el);
+  const laneLists = Array.from({ length: LANES }, () => []);
+  ORDER.forEach((c, i) => laneLists[i % LANES].push(c));
+  const itemHTML = (c) => '<span class="item t' + c.tier + ' f-' + c.f + '">' +
+    (c.logo ? '<img src="../assets/clients/' + esc(c.logo) + '" alt="">' : esc(c.n)) + '</span>';
+  laneLists.forEach((list, i) => {
+    const lane = document.createElement('div');
+    lane.className = 'lane';
+    lane.innerHTML = '<div class="lane-row"></div>';
+    lane._list = list; lane._dir = i % 2 ? 1 : -1; lane._speed = 0.022 + (i % 3) * 0.006; lane._x = 0;
+    lanesEl.appendChild(lane);
   });
   document.getElementById('clientsText').textContent = 'Clients: ' + CLIENTS.map((c) => c.n).join(', ');
-  const strip = document.getElementById('strip');
-  strip.innerHTML = [...CLIENTS, ...CLIENTS, ...CLIENTS].map((c) => '<span>' + esc(c.n) + '</span>').join('');
 
   const track = document.getElementById('track'), bars = document.getElementById('bars');
   FEATURED.forEach((w, i) => {
@@ -507,46 +508,37 @@
     try { localStorage.setItem('tundra-lang', l); } catch (e) {}
   }
 
-  /* ================= Hero ring + strip (scroll-linked) ================= */
+  /* ================= Hero lanes ================= */
   const hero = document.getElementById('top');
-  const items = [...drum.children];
-  let spin = 0, last = performance.now(), R = 1000;
-  /* Space items by their real width so the gaps around the drum are even. */
-  function layoutDrum() {
-    const gap = Math.max(70, innerWidth * 0.15);
-    const widths = items.map((el) => el.firstElementChild.offsetWidth + gap);
-    const C = widths.reduce((a, b) => a + b, 0);
-    R = C / (2 * Math.PI);
-    let acc = 0;
-    items.forEach((el, i) => {
-      el._a = ((acc + widths[i] / 2) / C) * 360; acc += widths[i];
+  const lanes = [...lanesEl.children];
+  /* Fill each row with enough copies to cover twice the screen, so it can loop seamlessly. */
+  function fillLanes() {
+    lanes.forEach((lane) => {
+      const row = lane.firstElementChild;
+      const set = lane._list.map(itemHTML).join('');
+      row.innerHTML = set;
+      const one = row.scrollWidth || 1;
+      const copies = Math.max(2, Math.ceil((innerWidth * 1.3) / one) + 1);
+      row.innerHTML = set.repeat(copies * 2);
+      lane._loop = one * copies;
     });
-    if (!layoutDrum.done) { spin = items[0]._a; layoutDrum.done = true; }  /* open on the first (biggest) name */
   }
-  function heroProgress() {
-    const span = hero.offsetHeight - innerHeight;
-    return Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / span));
-  }
+  let last = performance.now(), lastY = scrollY, boost = 0;
   function frame(now) {
     const dt = Math.min(64, now - last); last = now;
-    if (!reduce) spin += dt * 0.004;            /* slow idle drift */
-    const p = heroProgress();
-    const angle = spin + p * 360;                /* one full turn across the hero */
-    items.forEach((el) => {
-      let a = ((el._a - angle) % 360 + 360) % 360; if (a > 180) a -= 360;
-      const k = Math.max(0, 1 - Math.abs(a) / 40);   /* fade out away from the front */
-      if (!k) { el.style.visibility = 'hidden'; return; }
-      const r = a * Math.PI / 180;
-      el.style.visibility = 'visible';
-      el.style.opacity = (k * k).toFixed(3);
-      el.style.transform = 'translateX(' + (R * Math.sin(r)).toFixed(1) + 'px) perspective(1600px) translateZ(' + (R * (Math.cos(r) - 1)).toFixed(1) + 'px) rotateY(' + a.toFixed(2) + 'deg)';
+    const dy = Math.abs(scrollY - lastY); lastY = scrollY;
+    boost = Math.min(5, boost * 0.92 + dy * 0.02);   /* scrolling speeds the lanes up, then they settle */
+    lanes.forEach((lane) => {
+      lane._x += lane._dir * lane._speed * dt * (1 + boost * 4);
+      const L = lane._loop || 1;
+      const x = ((lane._x % L) + L) % L;
+      lane.firstElementChild.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
     });
-    strip.style.transform = 'translate3d(' + (-(scrollY * 0.35) % (strip.scrollWidth / 3)) + 'px,0,0)';
     requestAnimationFrame(frame);
   }
-  layoutDrum();
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layoutDrum);
-  addEventListener('load', layoutDrum); addEventListener('resize', layoutDrum);
+  fillLanes();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fillLanes);
+  addEventListener('load', fillLanes); addEventListener('resize', fillLanes);
   requestAnimationFrame(frame);
 
   /* ================= Featured runway ================= */
@@ -717,7 +709,7 @@
   const fab = document.getElementById('fab'), contact = document.getElementById('contact');
   const links = [...document.querySelectorAll('.nav-links a.l')];
   function onScroll() {
-    const pastHero = scrollY > hero.offsetHeight - innerHeight * 0.6;
+    const pastHero = scrollY > hero.offsetHeight * 0.6;
     const atContact = contact.getBoundingClientRect().top < innerHeight * 0.8;
     fab.classList.toggle('show', pastHero && !atContact);
     let id = '';

@@ -48,8 +48,8 @@
     .nav { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h); display: flex; align-items: center; background: rgba(10,11,12,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { height: 26px; width: auto; }
-    .brand span { font: 400 16px/1 'Cinzel', Georgia, serif; letter-spacing: .22em; text-transform: uppercase; }
+    .brand img { height: 30px; width: auto; }
+    .brand span { font: 500 13px/1 'Manrope', sans-serif; letter-spacing: .38em; text-transform: uppercase; }
     .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font: 500 12px/1 'Manrope', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .nav-links a.l { color: var(--ice-dim); transition: color .25s; } .nav-links a.l:hover, .nav-links a.l.on { color: var(--fog); }
     .nav-cta { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--ice); color: var(--bg) !important; font-weight: 600; transition: background .25s, transform .25s; }
@@ -147,6 +147,19 @@
     .card.static { cursor: default; }
     .grid:not(.expanded):not(.filtered) .card.extra { display: none; }
     .card[hidden] { display: none; }
+    .label .stat { margin-left: 18px; color: var(--fog); }
+    .filters .sep { width: 1px; height: 14px; background: var(--line-strong); align-self: center; }
+    /* List view: uppercase index, the still follows the cursor */
+    .grid.list { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .grid.list .card { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(12px, 1.4vw, 18px) 0; border-bottom: 1px solid var(--line); overflow: visible; }
+    .grid.list .card .media { display: none; }
+    .grid.list .card .t { position: static; padding: 0; background: none; opacity: 1; transform: none; font: 600 clamp(20px, 2.6vw, 40px)/1.05 'Manrope', sans-serif; letter-spacing: -.03em; text-transform: uppercase; color: var(--ice-dim); transition: color .25s; }
+    .grid.list .card .s { display: block; flex: none; font: 500 10px/1.4 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
+    .grid.list .card:hover .t, .grid.list .card:focus-visible .t { color: var(--fog); }
+    @media (max-width: 700px) { .grid.list .card .s { display: none; } }
+    .peek { position: fixed; z-index: 80; width: min(320px, 26vw); aspect-ratio: 4/5; object-fit: cover; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.92); transition: opacity .25s, transform .25s; }
+    .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    @media (hover: none) { .peek { display: none; } }
     .more { display: flex; justify-content: center; margin-top: 30px; }
     .more[hidden] { display: none; }
     .text-btn { font: 500 11px/1 'Manrope'; letter-spacing: .2em; text-transform: uppercase; color: var(--fog); padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
@@ -156,21 +169,26 @@
     .studio { border-top: 1px solid var(--line); }
     .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
     @media (max-width: 860px) { .studio-grid { grid-template-columns: minmax(0, 1fr); } }
-    .studio-mark { display: flex; align-items: center; gap: 14px; }
-    .studio-mark img { height: 40px; width: auto; }
-    .studio-mark span { font: 400 clamp(18px, 2vw, 26px)/1 'Cinzel', Georgia, serif; letter-spacing: .2em; text-transform: uppercase; }
+    .studio-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+    .studio-mark img { width: clamp(140px, 16vw, 240px); height: auto; }
+    .studio-mark span { font: 500 12px/1 'Manrope', sans-serif; letter-spacing: .42em; text-transform: uppercase; color: var(--ice); }
     .studio .lead { margin: 0; font: 300 clamp(20px, 2vw, 28px)/1.4 'Inter', sans-serif; letter-spacing: -.01em; max-width: 34ch; }
     .studio .svc { margin: 22px 0 0; font: 500 11px/1.9 'Manrope'; letter-spacing: .14em; text-transform: uppercase; color: var(--ice-dim); max-width: 70ch; }
 
     /* ---------- Contact ---------- */
     .contact { border-top: 1px solid var(--line); padding: clamp(60px, 9vw, 130px) 0 clamp(40px, 5vw, 70px); }
+    .contact { position: relative; overflow: hidden; }
+    .contact .ghost { position: absolute; right: -4vw; bottom: -6vw; width: min(62vw, 900px); opacity: .06; pointer-events: none; }
+    .contact .wrap { position: relative; }
     .contact h2 { font: 600 clamp(44px, 9vw, 150px)/.95 'Manrope', sans-serif; letter-spacing: -.045em; margin: 0; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: clamp(26px, 3vw, 44px); font: 500 13px/1 'Manrope'; letter-spacing: .04em; }
     .contact-links a { color: var(--ice-dim); padding-bottom: 4px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
     .contact-links a:first-child { color: var(--fog); border-color: var(--line-strong); }
     .contact-links a:hover { color: var(--fog); border-color: var(--fog); }
     footer { border-top: 1px solid var(--line); padding: 20px 0; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; font: 500 10px/1 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
+    footer .fmark { display: inline-flex; align-items: center; gap: 12px; }
+    footer .fmark img { height: 16px; width: auto; }
+    footer .wrap { align-items: center;  display: flex; justify-content: space-between; gap: 16px; font: 500 10px/1 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice-dim); }
 
     /* ---------- Mail menu + lightbox (kept from v3) ---------- */
     .mail-menu { position: absolute; z-index: 150; display: flex; flex-direction: column; min-width: 232px; padding: 6px; background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: 6px; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
@@ -219,6 +237,7 @@
         <span>Tundra</span>
       </a>
       <div class="nav-links">
+        <a class="l" href="https://vimeo.com/tundrastudio" id="reelLink" target="_blank" rel="noopener noreferrer">Reel</a>
         <a class="l" href="#work" data-en="Work" data-es="Trabajos">Work</a>
         <a class="l" href="#other" data-en="Other work" data-es="Otros trabajos">Other work</a>
         <a class="l" href="#studio" data-en="Studio" data-es="Estudio">Studio</a>
@@ -258,16 +277,20 @@
     <!-- 3. Other work -->
     <section class="block" id="other" aria-label="Other work">
       <div class="wrap bar-head">
-        <p class="label" data-en="Other work" data-es="Otros trabajos">Other work</p>
+        <p class="label"><span data-en="Other work" data-es="Otros trabajos">Other work</span><span class="stat" data-en="60+ pieces since 2020" data-es="+60 trabajos desde 2020">60+ pieces since 2020</span></p>
         <div class="filters" role="toolbar" aria-label="Filter work">
           <button class="chip active" type="button" data-filter="all" aria-pressed="true" data-en="All" data-es="Todo">All</button>
           <button class="chip" type="button" data-filter="ads" aria-pressed="false" data-en="Brands" data-es="Marcas">Brands</button>
           <button class="chip" type="button" data-filter="music" aria-pressed="false" data-en="Music" data-es="Música">Music</button>
           <button class="chip" type="button" data-filter="live" aria-pressed="false" data-en="Live" data-es="Shows">Live</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="chip view active" type="button" data-view="grid" aria-pressed="true" data-en="Grid" data-es="Grilla">Grid</button>
+          <button class="chip view" type="button" data-view="list" aria-pressed="false" data-en="List" data-es="Lista">List</button>
         </div>
       </div>
       <div class="wrap">
         <div class="grid" id="otherGrid"></div>
+        <img class="peek" id="peek" alt="" aria-hidden="true" />
         <div class="more" id="moreWrap"><button class="text-btn" type="button" id="moreBtn" aria-expanded="false">More work</button></div>
       </div>
     </section>
@@ -277,7 +300,7 @@
       <div class="wrap studio-grid">
         <div class="studio-mark"><img src="../assets/tundra-logo.png" alt="" /><span>Tundra Studio</span></div>
         <div class="copy">
-          <p class="lead" data-en="Founded in Buenos Aires in 2026 by Jerónimo Sibuet, Tundra brings six years of sound for advertising, film and music to every project, from picture lock to final mix." data-es="Fundado en Buenos Aires en 2026 por Jerónimo Sibuet, Tundra suma seis años de experiencia en sonido para publicidad, cine y música, desde el montaje cerrado hasta la mezcla final.">Founded in Buenos Aires in 2026 by Jerónimo Sibuet, Tundra brings six years of sound for advertising, film and music to every project, from picture lock to final mix.</p>
+          <p class="lead" data-en="Founded in Buenos Aires in 2026 by Jerónimo Sibuet, Tundra brings six years and more than 60 pieces of sound for advertising, film and music to every project, from picture lock to final mix." data-es="Fundado en Buenos Aires en 2026 por Jerónimo Sibuet, Tundra suma seis años y más de 60 trabajos de sonido para publicidad, cine y música, desde el montaje cerrado hasta la mezcla final.">Founded in Buenos Aires in 2026 by Jerónimo Sibuet, Tundra brings six years and more than 60 pieces of sound for advertising, film and music to every project, from picture lock to final mix.</p>
           <p class="svc" data-en="Sound design · Foley · Original music · Dialogue edit · Film mix in stereo, 5.1 &amp; Dolby Atmos · Live shows · Social campaigns" data-es="Diseño de sonido · Foley · Música original · Edición de diálogos · Mezcla para cine en estéreo, 5.1 y Dolby Atmos · Shows en vivo · Campañas para redes">Sound design · Foley · Original music · Dialogue edit · Film mix in stereo, 5.1 &amp; Dolby Atmos · Live shows · Social campaigns</p>
         </div>
       </div>
@@ -285,6 +308,7 @@
 
     <!-- 5. Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
+      <img class="ghost" src="../assets/tundra-logo.png" alt="" aria-hidden="true" />
       <div class="wrap">
         <h2 id="contact-title" data-en="Let's make it sound." data-es="Hagamos que suene.">Let's make it sound.</h2>
         <div class="contact-links">
@@ -300,7 +324,7 @@
 
   <footer>
     <div class="wrap">
-      <span>© <span id="year"></span> Tundra Studio</span>
+      <span class="fmark"><img src="../assets/tundra-logo.png" alt="" />© <span id="year"></span> Tundra Studio</span>
       <span>Buenos Aires</span>
     </div>
   </footer>
@@ -331,6 +355,8 @@
     { n:'María Becerra', tier:3, f:'italic' }, { n:'Ysy A', tier:3, f:'grot' }, { n:'Khea', tier:3, f:'serif' },
     { n:'Radio Disney', tier:3, f:'didone' }, { n:'Eiras', tier:3, f:'serif' }, { n:'Branca', tier:3, f:'cond' }, { n:'AYNOTDEAD', tier:3, f:'light' }
   ];
+  /* Reel: put the Vimeo id here (e.g. 'vimeo:123456789') to open it in the viewer; empty links to the Vimeo profile. */
+  const REEL = '';
   const L = { client:['Client','Cliente'], agency:['Agency','Agencia'], production:['Production','Productora'], direction:['Direction','Dirección'] };
   /* Featured: credits are shown only in the viewer. */
   const FEATURED = [
@@ -517,13 +543,29 @@
   paint();
 
   /* ================= Other work: filters + more ================= */
-  document.querySelectorAll('.chip').forEach((chip) => chip.addEventListener('click', () => {
+  document.querySelectorAll('.chip[data-filter]').forEach((chip) => chip.addEventListener('click', () => {
     const f = chip.dataset.filter;
-    document.querySelectorAll('.chip').forEach((c) => { const on = c === chip; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll('.chip[data-filter]').forEach((c) => { const on = c === chip; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
     grid.querySelectorAll('.card').forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
     grid.classList.toggle('filtered', f !== 'all');
     document.getElementById('moreWrap').hidden = f !== 'all';
   }));
+  /* Grid / list view, with a still that follows the cursor in list view. */
+  document.querySelectorAll('.chip.view').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.chip.view').forEach((c) => { const on = c === b; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+    grid.classList.toggle('list', b.dataset.view === 'list');
+  }));
+  const peek = document.getElementById('peek');
+  grid.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.card');
+    if (!grid.classList.contains('list') || !card) { peek.classList.remove('on'); return; }
+    const src = card.querySelector('img').src;
+    if (peek.src !== src) peek.src = src;
+    peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px';
+    peek.classList.add('on');
+  });
+  grid.addEventListener('mouseleave', () => peek.classList.remove('on'));
+
   function paintMore() {
     const btn = document.getElementById('moreBtn'); const open = grid.classList.contains('expanded');
     btn.textContent = open ? (es() ? 'Ver menos' : 'Show less') : (es() ? 'Ver más trabajos' : 'More work');
@@ -573,6 +615,15 @@
     lb.showModal(); document.body.classList.add('dialog-open');
     setPaused(true);
   }
+  document.getElementById('reelLink').addEventListener('click', (e) => {
+    if (!REEL) return;
+    e.preventDefault();
+    lastTrigger = e.currentTarget; mTitle = 'Tundra Studio — Reel';
+    document.getElementById('lbTitle').textContent = mTitle;
+    document.getElementById('lbMeta').hidden = true;
+    media = [REEL]; mi = 0; renderMedia(); stopSound();
+    lb.showModal(); document.body.classList.add('dialog-open'); setPaused(true);
+  });
   function closeLb() { if (lb.open) lb.close(); }
   lb.addEventListener('close', () => { lbFrame.replaceChildren(); media = []; document.body.classList.remove('dialog-open'); setPaused(false); lastTrigger && lastTrigger.focus({ preventScroll: true }); });
   document.getElementById('lbClose').onclick = closeLb;

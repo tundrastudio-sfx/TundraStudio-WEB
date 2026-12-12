@@ -481,9 +481,9 @@
   function frame(now) {
     const dt = Math.min(64, now - last); last = now;
     const dy = Math.abs(scrollY - lastY); lastY = scrollY;
-    boost = Math.min(5, boost * 0.92 + dy * 0.02);   /* scrolling speeds the lanes up, then they settle */
+    boost = Math.min(1, boost * 0.94 + dy * 0.004);   /* scrolling gently speeds the lanes up (max x3), then they settle */
     lanes.forEach((lane) => {
-      lane._x += lane._dir * lane._speed * dt * (1 + boost * 4);
+      lane._x += lane._dir * lane._speed * dt * (1 + boost * 2);
       const L = lane._loop || 1;
       const x = ((lane._x % L) + L) % L;
       lane.firstElementChild.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';

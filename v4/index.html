@@ -66,7 +66,8 @@
 
     /* ---------- Hero: brand carousel, rows drifting in opposite directions ---------- */
     .hero { position: relative; }
-    .stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h); }
+    .stage { position: relative; overflow: hidden; padding: clamp(14px, 1.6vw, 26px) 0; }
+    .band .lanes { gap: 0; }
     .lanes { display: flex; flex-direction: column; gap: clamp(4px, .6vw, 10px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
     .lane { overflow: hidden; white-space: nowrap; }
     .lane-row { display: flex; align-items: center; width: max-content; will-change: transform; }
@@ -95,7 +96,7 @@
 
     /* ---------- Sections ---------- */
     .block { padding: clamp(56px, 7vw, 110px) 0; }
-    #other { padding-top: clamp(30px, 4vw, 60px); }
+    #other { padding-top: clamp(22px, 2.6vw, 40px); }
     .label { margin: 0; font: 500 11px/1 'Manrope', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ice-dim); }
     .bar-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 26px; flex-wrap: wrap; }
 
@@ -402,7 +403,7 @@
 
   /* ================= Render ================= */
   const lanesEl = document.getElementById('lanes');
-  const LANES = 2;
+  const LANES = 3;
   /* Deal names by importance into the rows, so every row opens with a key client. */
   const itemHTML = (c) => '<span class="item t' + c.tier + ' f-' + c.f + '">' + (c.logo ? '<img src="../assets/clients/' + esc(c.logo) + '" alt="' + esc(c.n) + '">' : '<span>' + esc(c.n) + '</span>') + '</span>';
   const ranked = [...CLIENTS].sort((a, b) => a.tier - b.tier);

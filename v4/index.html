@@ -73,7 +73,7 @@
     .lane-row { display: flex; align-items: center; width: max-content; will-change: transform; }
     .lane .item { flex: none; display: flex; align-items: center; padding-right: clamp(32px, 4vw, 70px); font: 600 clamp(36px, 5.6vw, 96px)/1.1 'Manrope', sans-serif; letter-spacing: -.04em; text-transform: uppercase; }
     .lane .item span { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
-    .lane .item img { height: .78em; width: auto; filter: brightness(0) invert(1); }
+    .lane .item .lg { display: block; height: clamp(.6em, calc(1.6em / var(--s)), 1em); aspect-ratio: var(--ar); background: var(--g); -webkit-mask: var(--u) center / contain no-repeat; mask: var(--u) center / contain no-repeat; }
     /* Importance is carried by the gradient: brightest for tier 1, cooler and deeper below. */
     .lane .t1 { --g: linear-gradient(100deg, #ffffff 0%, #dbe8f3 45%, #9fc3e0 100%); }
     .lane .t2 { --g: linear-gradient(100deg, #c9d7e2 0%, #8fb0c9 60%, #6f8fa8 100%); }
@@ -354,12 +354,12 @@
   /* ================= Content ================= */
   /* Clients by importance: tier 1 is the largest. Set logo:'file.png' once the PNG is in assets/clients/. */
   const CLIENTS = [
-    { n:'Bizarrap', tier:1, f:'grot' }, { n:'Adidas', tier:1, f:'wide' }, { n:'EA Sports FC', tier:1, f:'grot' },
-    { n:'Prime Video', tier:1, f:'light' }, { n:'Rauw Alejandro', tier:1, f:'italic' }, { n:'Eladio Carrión', tier:1, f:'serif' },
+    { n:'Bizarrap', tier:1, f:'grot', logo:'bzrp.svg', ar:2.96 }, { n:'Adidas', tier:1, f:'wide' }, { n:'EA Sports FC', tier:1, f:'grot', logo:'ea-sports-fc.svg', ar:1.96 },
+    { n:'Prime Video', tier:1, f:'light', logo:'prime-video.svg', ar:3.18 }, { n:'Rauw Alejandro', tier:1, f:'italic' }, { n:'Eladio Carrión', tier:1, f:'serif' },
     { n:'Emilia', tier:2, f:'italic' }, { n:'Duki', tier:2, f:'grot' }, { n:'Milo J', tier:2, f:'cond' },
-    { n:'Nicki Nicole', tier:2, f:'light' }, { n:'Kinderland', tier:2, f:'didone' }, { n:'Caliente TV', tier:2, f:'cond' },
+    { n:'Nicki Nicole', tier:2, f:'light' }, { n:'Kinderland', tier:2, f:'didone', logo:'kinderland.svg', ar:7.47 }, { n:'Caliente TV', tier:2, f:'cond', logo:'caliente-tv.svg', ar:1.24 },
     { n:'María Becerra', tier:3, f:'italic' }, { n:'Ysy A', tier:3, f:'grot' }, { n:'Khea', tier:3, f:'serif' },
-    { n:'Radio Disney', tier:3, f:'didone' }, { n:'Eiras', tier:3, f:'serif' }, { n:'Branca', tier:3, f:'cond' }, { n:'AYNOTDEAD', tier:3, f:'light' }
+    { n:'Radio Disney', tier:3, f:'didone' }, { n:'Eiras', tier:3, f:'serif', logo:'eiras.svg', ar:3.53 }, { n:'Fernet-Branca', tier:3, f:'cond', logo:'branca.svg', ar:4.84 }, { n:'AYNOTDEAD', tier:3, f:'light', logo:'aynotdead.svg', ar:3.61 }
   ];
   /* Reel: put the Vimeo id here (e.g. 'vimeo:123456789') to open it in the viewer; empty links to the Vimeo profile. */
   const REEL = '';
@@ -405,7 +405,7 @@
   const lanesEl = document.getElementById('lanes');
   const LANES = 3;
   /* Deal names by importance into the rows, so every row opens with a key client. */
-  const itemHTML = (c) => '<span class="item t' + c.tier + ' f-' + c.f + '">' + (c.logo ? '<img src="../assets/clients/' + esc(c.logo) + '" alt="' + esc(c.n) + '">' : '<span>' + esc(c.n) + '</span>') + '</span>';
+  const itemHTML = (c) => '<span class="item t' + c.tier + ' f-' + c.f + '">' + (c.logo ? '<i class="lg" role="img" aria-label="' + esc(c.n) + '" style="--u:url(../assets/clients/' + esc(c.logo) + ');--ar:' + c.ar + ';--s:' + Math.sqrt(c.ar).toFixed(3) + '"></i>' : '<span>' + esc(c.n) + '</span>') + '</span>';
   const ranked = [...CLIENTS].sort((a, b) => a.tier - b.tier);
   for (let i = 0; i < LANES; i++) {
     const lane = document.createElement('div');

@@ -62,7 +62,7 @@
     .snd { width: 30px; height: 30px; display: grid; place-items: center; color: var(--ice-dim); border: 1px solid var(--line); border-radius: 50%; }
     .snd[aria-pressed="true"] { color: var(--fog); border-color: var(--line-strong); }
     .snd svg { width: 15px; height: 15px; }
-    @media (max-width: 860px) { .nav-links a.l, .snd { display: none; } .hero-foot > span:first-child { max-width: 60%; } .brand span { font-size: 13px; letter-spacing: .16em; } .nav-cta { padding: 0 14px; height: 34px; } }
+    @media (max-width: 860px) { .nav-links a.l { display: none; } .hero-foot > span:first-child { max-width: 60%; } .brand span { font-size: 13px; letter-spacing: .16em; } .nav-cta { padding: 0 14px; height: 34px; } }
 
     /* ---------- Hero: brand carousel, rows drifting in opposite directions ---------- */
     .hero { position: relative; }
@@ -109,7 +109,7 @@
     .slide .media { position: absolute; inset: 0; background: var(--bg-2); overflow: hidden; }
     .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     /* YouTube has no object-fit: size the 16:9 frame to cover the screen and crop the overflow. */
-    .slide .bgv { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78svh); height: max(56.25vw, 100svh); transform: translate(-50%, -50%); border: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+    .slide .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
     .slide .bgv.on { opacity: 1; }
     .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,6,7,.45) 0%, transparent 22%, transparent 60%, rgba(5,6,7,.8) 100%); pointer-events: none; }
     .slide .cap { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: clamp(64px, 8vh, 96px); display: flex; justify-content: space-between; align-items: end; gap: 16px; }
@@ -124,8 +124,17 @@
     .bars button::before, .bars button i { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line-strong); }
     .bars button i { right: auto; width: 0; background: var(--fog); }
     .bars button.done i { width: 100%; }
-    .bars button.cur i { animation: fill var(--dur, 8s) linear forwards; }
-    .runway.paused .bars button.cur i { animation-play-state: paused; }
+    .bars button.cur i { width: var(--p, 0%); }
+    /* Edge zones to step through the pieces: the whole side is clickable, a thin chevron shows on hover */
+    .edge { position: absolute; z-index: 3; top: 14%; bottom: 26%; width: clamp(64px, 11vw, 180px); display: grid; place-items: center; color: var(--fog); opacity: 0; transition: opacity .3s ease; }
+    .edge.prev { left: 0; background: linear-gradient(90deg, rgba(5,6,7,.35), transparent); }
+    .edge.next { right: 0; background: linear-gradient(270deg, rgba(5,6,7,.35), transparent); }
+    .edge svg { width: 30px; height: 30px; transition: transform .3s ease; }
+    .runway:hover .edge, .edge:focus-visible { opacity: .75; }
+    .edge:hover { opacity: 1 !important; }
+    .edge.prev:hover svg { transform: translateX(-4px); }
+    .edge.next:hover svg { transform: translateX(4px); }
+    @media (hover: none) { .edge { opacity: .6; background: none; width: 56px; } .edge svg { width: 22px; height: 22px; } }
     @keyframes fill { to { width: 100%; } }
 
     /* ---------- Other work ---------- */
@@ -230,10 +239,6 @@
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
-  <audio id="introAudio" loop preload="none">
-    <source src="assets/intro-loop.mp3" type="audio/mpeg" />
-    <source src="assets/intro-loop.ogg" type="audio/ogg" />
-  </audio>
 
   <nav class="nav" aria-label="Main navigation">
     <div class="wrap">
@@ -246,7 +251,7 @@
         <a class="l" href="#work" data-en="Work" data-es="Trabajos">Work</a>
         <a class="l" href="#other" data-en="Other work" data-es="Otros trabajos">Other work</a>
         <a class="l" href="#studio" data-en="Studio" data-es="Estudio">Studio</a>
-        <button class="snd" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn intro sound on">
+        <button class="snd" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
           <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9 22 15M22 9l-6 6"></path></svg>
         </button>
         <div class="lang" role="group" aria-label="Language">
@@ -260,10 +265,12 @@
 
   <main id="main">
     <h1 class="sr-only" id="top">Tundra Studio — sound design for advertising and film</h1>
-    <!-- 1. Featured runway first: the active piece plays muted in the background -->
+    <!-- 1. Featured runway first: each piece plays its own sound-design clip; the speaker button unmutes it -->
     <section class="featured" id="work" aria-label="Featured work">
       <div class="runway" id="runway">
         <div class="track" id="track" aria-roledescription="carousel" aria-label="Featured work"></div>
+        <button class="edge prev" id="prevBtn" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button class="edge next" id="nextBtn" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
         <div class="wrap runway-ui">
           <span class="count" id="count">01 <em>/ 06</em></span>
           <div class="bars" id="bars"></div>
@@ -494,44 +501,61 @@
   requestAnimationFrame(frame);
 
   /* ================= Featured runway ================= */
+  /* Each piece has a 12 s clip hosted with the site (assets/video/<name>.mp4, -720 on small screens).
+     Clips advance on their own; hovering holds the current one in a loop; the edges step through them;
+     clicking opens the full piece on YouTube in a new tab and pauses the clip. */
   const runway = document.getElementById('runway');
   const slides = [...track.children], barEls = [...bars.children];
-  const DUR = 8000;
-  let cur = 0, timer = null, paused = false, userPaused = false, visible = false;
-  runway.style.setProperty('--dur', DUR + 'ms');
-  /* The active piece plays muted and loops behind its caption; others stay as stills. */
-  function preview() {
-    slides.forEach((sl, i) => {
-      const old = sl.querySelector('.bgv');
-      if (i !== cur) { if (old) old.remove(); return; }
-      if (old) return;
-      const m = /^yt:([\w-]+)/.exec(FEATURED[i].v || ''); if (!m) return;
-      const f = document.createElement('iframe');
-      f.className = 'bgv'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.allow = 'autoplay; encrypted-media';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&mute=1&controls=0&loop=1&playlist=' + m[1] + '&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3';
-      f.addEventListener('load', () => setTimeout(() => f.classList.add('on'), 900));
-      sl.querySelector('.media').appendChild(f);
-    });
+  const CLIP_W = matchMedia('(max-width: 900px)').matches ? '-720' : '';
+  const FALLBACK = 12000;   /* if a clip can't play, still move on */
+  let cur = 0, hold = false, userPaused = false, visible = false, soundOn = false, fbStart = 0;
+  const clipOf = (i) => {
+    const sl = slides[i]; let v = sl.querySelector('video');
+    if (!v) {
+      v = document.createElement('video');
+      v.className = 'bgv'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.src = 'assets/video/' + FEATURED[i].img.replace(/\.\w+$/, '') + CLIP_W + '.mp4';
+      v.addEventListener('playing', () => v.classList.add('on'));
+      v.addEventListener('ended', () => { if (i === cur && !hold && !userPaused) go(cur + 1); });
+      sl.querySelector('.media').appendChild(v);
+    }
+    return v;
+  };
+  function playCurrent() {
+    slides.forEach((sl, i) => { const v = sl.querySelector('video'); if (v && i !== cur) { v.pause(); v.muted = true; } });
+    const v = clipOf(cur);
+    clipOf((cur + 1) % slides.length);   /* preload the next one so the change is instant */
+    v.loop = hold; v.muted = !soundOn;
+    if (visible && !userPaused) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+    fbStart = performance.now();
   }
   function paint() {
     slides.forEach((s, i) => s.classList.toggle('active', i === cur));
-    preview();
-    barEls.forEach((b, i) => { b.classList.toggle('done', i < cur); b.classList.remove('cur'); });
-    void bars.offsetWidth; barEls[cur].classList.add('cur');
+    barEls.forEach((b, i) => { b.classList.toggle('done', i < cur); b.classList.toggle('cur', i === cur); b.style.removeProperty('--p'); });
     document.getElementById('count').innerHTML = String(cur + 1).padStart(2, '0') + ' <em>/ ' + String(slides.length).padStart(2, '0') + '</em>';
   }
   function go(i, fromScroll) {
+    const prev = slides[cur].querySelector('video'); if (prev) { prev.pause(); try { prev.currentTime = 0; } catch (e) {} }
     cur = (i + slides.length) % slides.length;
     if (!fromScroll) { const s = slides[cur]; track.scrollTo({ left: s.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); }
-    paint(); schedule();
+    paint(); playCurrent();
   }
-  function schedule() { clearTimeout(timer); if (!paused && !userPaused && visible) timer = setTimeout(() => go(cur + 1), DUR); }
-  function setPaused(p) { paused = p; runway.classList.toggle('paused', paused || userPaused || !visible); schedule(); }
+  /* Progress bar follows the clip itself; a clip that never starts falls back to a timer. */
+  (function tick() {
+    const v = slides[cur].querySelector('video'), bar = barEls[cur];
+    if (v && v.duration && !v.paused) bar.style.setProperty('--p', (v.currentTime / v.duration * 100) + '%');
+    else if (visible && !hold && !userPaused && (!v || v.readyState < 2 || v.error) && performance.now() - fbStart > FALLBACK) go(cur + 1);
+    requestAnimationFrame(tick);
+  })();
+  function setHold(h) { hold = h; const v = slides[cur].querySelector('video'); if (v) v.loop = h; if (!h) fbStart = performance.now(); }
+  function setPaused(p) { userPaused = p; playCurrent(); }
   function paintHint() {}
-  runway.addEventListener('mouseenter', () => setPaused(true));
-  runway.addEventListener('mouseleave', () => setPaused(false));
-  runway.addEventListener('focusin', () => setPaused(true));
-  runway.addEventListener('focusout', () => setPaused(false));
+  runway.addEventListener('mouseenter', () => setHold(true));
+  runway.addEventListener('mouseleave', () => setHold(false));
+  document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); go(cur - 1); });
+  document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); go(cur + 1); });
+  runway.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
   let st;
   track.addEventListener('scroll', () => {
     clearTimeout(st);
@@ -542,9 +566,12 @@
       if (best !== cur) go(best, true);
     }, 120);
   }, { passive: true });
-  new IntersectionObserver((e) => { visible = e[0].isIntersecting; setPaused(paused); }, { threshold: 0.4 }).observe(runway);
-  addEventListener('resize', () => go(cur));
-  paint();
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; playCurrent(); }, { threshold: 0.35 }).observe(runway);
+  /* Back from the YouTube tab: pick the clip up again. */
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && userPaused && !lb.open) setPaused(false); });
+  addEventListener('resize', () => track.scrollTo({ left: slides[cur].offsetLeft }));   /* keep the current clip, just re-align */
+  paint(); playCurrent();
+  const ytUrl = (v) => { const m = /^yt:([\w-]+)/.exec(v || ''); if (m) return 'https://www.youtube.com/watch?v=' + m[1]; const g = /^ig:([\w-]+)/.exec(v || ''); if (g) return 'https://www.instagram.com/p/' + g[1] + '/'; const vm = /^vimeo:(\d+)/.exec(v || ''); return vm ? 'https://vimeo.com/' + vm[1] : ''; };
 
   /* ================= Other work: filters + more ================= */
   document.querySelectorAll('.chip[data-filter]').forEach((chip) => chip.addEventListener('click', () => {
@@ -636,13 +663,16 @@
   document.getElementById('lbNext').onclick = () => { mi = (mi + 1) % media.length; renderMedia(); };
   document.addEventListener('click', (e) => {
     const w = e.target.closest('.work'); if (!w || w.classList.contains('static')) return;
-    if (w.classList.contains('slide') && +w.dataset.i !== cur) { go(+w.dataset.i); return; }  /* side slides first come to centre */
+    if (w.classList.contains('slide')) {
+      const url = ytUrl(FEATURED[+w.dataset.i].v);
+      if (url) { setPaused(true); window.open(url, '_blank', 'noopener'); }
+      return;
+    }
     openWork(w);
   });
 
-  /* ================= Sound toggle (never automatic) ================= */
-  const audio = document.getElementById('introAudio'), soundBtn = document.getElementById('soundBtn');
-  let soundOn = false;
+  /* ================= Sound toggle: unmutes the featured clips (never automatic) ================= */
+  const soundBtn = document.getElementById('soundBtn');
   function paintSound() {
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     soundBtn.setAttribute('aria-label', soundOn ? (es() ? 'Apagar sonido' : 'Turn sound off') : (es() ? 'Activar sonido' : 'Turn sound on'));
@@ -650,8 +680,13 @@
       ? '<path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.8 6a9 9 0 0 1 0 12"></path>'
       : '<path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M16 9 22 15M22 9l-6 6"></path>';
   }
-  function stopSound() { if (soundOn) { audio.pause(); audio.currentTime = 0; soundOn = false; paintSound(); } }
-  soundBtn.addEventListener('click', async () => { if (soundOn) return stopSound(); try { await audio.play(); soundOn = true; } catch (e) {} paintSound(); });
+  function stopSound() { if (soundOn) { soundOn = false; const v = slides[cur].querySelector('video'); if (v) v.muted = true; paintSound(); } }
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    const v = clipOf(cur); v.muted = !soundOn;
+    if (soundOn && visible && !userPaused) { const p = v.play(); if (p) p.catch(() => {}); }
+    paintSound();
+  });
 
   /* ================= Mail menu ================= */
   const menu = document.getElementById('mailMenu');

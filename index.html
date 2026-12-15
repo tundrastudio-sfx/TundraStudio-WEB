@@ -112,7 +112,7 @@
     .slide .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
     .slide .bgv.on { opacity: 1; }
     .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,6,7,.45) 0%, transparent 22%, transparent 60%, rgba(5,6,7,.8) 100%); pointer-events: none; }
-    .slide .cap { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: clamp(64px, 8vh, 96px); display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+    .slide .cap { position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); bottom: clamp(64px, 8vh, 96px); display: flex; justify-content: space-between; align-items: end; gap: 16px; }
     .slide .t { font: 600 clamp(26px, 3.6vw, 56px)/1 'Manrope', sans-serif; letter-spacing: -.035em; }
     .slide .s { font: 500 10px/1.4 'Manrope'; letter-spacing: .16em; text-transform: uppercase; color: var(--ice); }
     @media (max-width: 700px) { .slide .s { display: none; } }
@@ -126,7 +126,7 @@
     .bars button.done i { width: 100%; }
     .bars button.cur i { width: var(--p, 0%); }
     /* Edge zones to step through the pieces: the whole side is clickable, a thin chevron shows on hover */
-    .edge { position: absolute; z-index: 3; top: 14%; bottom: 26%; width: clamp(64px, 11vw, 180px); display: grid; place-items: center; color: var(--fog); opacity: 0; transition: opacity .3s ease; }
+    .edge { position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(64px, 11vw, 180px); display: grid; place-items: center; color: var(--fog); opacity: 0; transition: opacity .3s ease; }
     .edge.prev { left: 0; background: linear-gradient(90deg, rgba(5,6,7,.35), transparent); }
     .edge.next { right: 0; background: linear-gradient(270deg, rgba(5,6,7,.35), transparent); }
     .edge svg { width: 30px; height: 30px; transition: transform .3s ease; }
@@ -503,7 +503,7 @@
   /* ================= Featured runway ================= */
   /* Each piece has a 12 s clip hosted with the site (assets/video/<name>.mp4, -720 on small screens).
      Clips advance on their own; hovering holds the current one in a loop; the edges step through them;
-     clicking opens the full piece on YouTube in a new tab and pauses the clip. */
+     clicking opens the full piece in the in-page viewer and pauses the clip. */
   const runway = document.getElementById('runway');
   const slides = [...track.children], barEls = [...bars.children];
   const CLIP_W = matchMedia('(max-width: 900px)').matches ? '-720' : '';
@@ -571,7 +571,6 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && userPaused && !lb.open) setPaused(false); });
   addEventListener('resize', () => track.scrollTo({ left: slides[cur].offsetLeft }));   /* keep the current clip, just re-align */
   paint(); playCurrent();
-  const ytUrl = (v) => { const m = /^yt:([\w-]+)/.exec(v || ''); if (m) return 'https://www.youtube.com/watch?v=' + m[1]; const g = /^ig:([\w-]+)/.exec(v || ''); if (g) return 'https://www.instagram.com/p/' + g[1] + '/'; const vm = /^vimeo:(\d+)/.exec(v || ''); return vm ? 'https://vimeo.com/' + vm[1] : ''; };
 
   /* ================= Other work: filters + more ================= */
   document.querySelectorAll('.chip[data-filter]').forEach((chip) => chip.addEventListener('click', () => {
@@ -663,12 +662,7 @@
   document.getElementById('lbNext').onclick = () => { mi = (mi + 1) % media.length; renderMedia(); };
   document.addEventListener('click', (e) => {
     const w = e.target.closest('.work'); if (!w || w.classList.contains('static')) return;
-    if (w.classList.contains('slide')) {
-      const url = ytUrl(FEATURED[+w.dataset.i].v);
-      if (url) { setPaused(true); window.open(url, '_blank', 'noopener'); }
-      return;
-    }
-    openWork(w);
+    openWork(w);   /* featured slides open in the in-page viewer too; the clip pauses while it is open */
   });
 
   /* ================= Sound toggle: unmutes the featured clips (never automatic) ================= */
